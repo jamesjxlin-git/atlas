@@ -15,3 +15,4 @@ data/private/
 !data/evaluation/retrieval_cases.json
 !data/examples/rag_notes.txt
 !data/examples/sleep_study.txt
+k8s/secrets.yaml

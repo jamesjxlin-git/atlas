@@ -1,2 +1,4 @@
 -r requirements.txt
+-r requirements-api.txt
+-r requirements-graph.txt
 pytest>=8,<10

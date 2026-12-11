@@ -13,6 +13,7 @@ from .ingestion import Document, load_documents
 from .retrieval import Retriever
 from .reranking import Reranker
 from .grades import chunk_id
+from . import tracing
 
 
 @dataclass
@@ -86,6 +87,33 @@ class Atlas:
     def index_path(self, path: str | Path):
         self.index_documents(load_documents(path))
 
+    # Each stage is its own method so that LangSmith shows it as its own run,
+    # with its own inputs, outputs and latency, nested under the request.
+    @tracing.traced("retrieve", run_type="retriever", process_inputs=tracing.drop_self,
+                    process_outputs=tracing.chunk_documents)
+    def _retrieve(self, question: str):
+        tracing.add_metadata(embedding_model=self.config.embedding_model,
+                             k=self.config.candidate_k)
+        return self.retriever.search(question, k=self.config.candidate_k)
+
+    @tracing.traced("rerank", process_inputs=tracing.drop_self,
+                    process_outputs=tracing.chunk_documents)
+    def _rerank(self, question: str, dense):
+        tracing.add_metadata(reranking_model=self.config.reranking_model)
+        return self.reranker.rerank(question, dense, k=len(dense))
+
+    @tracing.traced("pack_context", process_inputs=tracing.drop_self,
+                    process_outputs=tracing.passage_documents)
+    def _pack(self, reranked):
+        return pack_context(
+            reranked, self.encoding, self.config.context_tokens, self.config.context_k
+        )
+
+    @tracing.traced("search", process_inputs=tracing.drop_self,
+                    process_outputs=lambda result: {
+                        "passages": len(result.passages),
+                        "top_rerank_score": max((p.score for p in result.passages), default=None),
+                        "timings_ms": result.timings_ms})
     def search(self, question: str) -> SearchResult:
         tokenizer = self.retriever.model.tokenizer
         query_limit = min(64, self.retriever.model.max_seq_length
@@ -94,13 +122,11 @@ class Atlas:
                 question, add_special_tokens=False)) > query_limit:
             raise ValueError(f"Use a nonempty question of at most {query_limit} embedding tokens.")
         start = perf_counter()
-        dense = self.retriever.search(question, k=self.config.candidate_k)
+        dense = self._retrieve(question)
         retrieved_at = perf_counter()
-        reranked = self.reranker.rerank(question, dense, k=len(dense))
+        reranked = self._rerank(question, dense)
         reranked_at = perf_counter()
-        passages = pack_context(
-            reranked, self.encoding, self.config.context_tokens, self.config.context_k
-        )
+        passages = self._pack(reranked)
         finished = perf_counter()
         return SearchResult(question, dense, reranked, passages, {
             "retrieval": (retrieved_at - start) * 1000,
@@ -108,6 +134,8 @@ class Atlas:
             "context": (finished - reranked_at) * 1000,
         })
 
+    @tracing.traced("evidence_gate", process_inputs=tracing.drop_self,
+                    process_outputs=lambda reason: {"proceed": reason is None, "reason": reason})
     def evidence_gate(self, result: SearchResult) -> str | None:
         """Reason to abstain before generation, or None to proceed."""
         threshold = self.config.min_rerank_score
@@ -136,5 +164,20 @@ class Atlas:
         )
         return result
 
+    def trace_metadata(self) -> dict:
+        """Config values attached to every trace, so runs can be filtered and compared."""
+        config = self.config
+        return {"generation_model": config.generation_model,
+                "support_check": config.support_check,
+                "min_rerank_score": config.min_rerank_score,
+                "chunk_tokens": config.chunk_tokens, "context_k": config.context_k,
+                "candidate_k": config.candidate_k}
+
+    @tracing.traced("atlas.ask", process_inputs=tracing.drop_self,
+                    process_outputs=lambda result: {
+                        "status": result.generation.status if result.generation else None,
+                        "answer": result.generation.answer if result.generation else None,
+                        "timings_ms": result.timings_ms})
     def ask(self, question: str) -> SearchResult:
+        tracing.add_metadata(**self.trace_metadata())
         return self.generate(self.search(question))

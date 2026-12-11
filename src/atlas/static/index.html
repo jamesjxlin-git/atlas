@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas: cited answers from biomedical abstracts</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5d6675; --line:#e3e6eb; --accent:#2457c5; --warn:#9a5b00; --bg:#fafbfc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .notice { border-left: 3px solid var(--warn); background:#fff8ec; padding:10px 14px; font-size:.9rem; margin-bottom:20px; }
+  form { display:flex; gap:8px; }
+  input { flex:1; padding:12px 14px; font-size:1rem; border:1px solid var(--line); border-radius:8px; }
+  button { padding:0 16px; font-size:.95rem; border-radius:8px; border:1px solid var(--accent); cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; }
+  button.secondary { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.55; cursor:default; }
+  .samples { margin:12px 0 24px; display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { font-size:.82rem; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:#fff; cursor:pointer; text-align:left; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin-bottom:16px; }
+  .status { font-size:.8rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .claim { margin:10px 0; }
+  .cite { font-size:.78rem; margin-left:4px; color:var(--accent); cursor:pointer; text-decoration:underline; }
+  .withheld { color:var(--warn); font-size:.9rem; }
+  .passage { border-top:1px solid var(--line); padding:10px 0; font-size:.92rem; }
+  .passage.hl { background:#eef3ff; }
+  .meta { color:var(--muted); font-size:.8rem; }
+  .err { color:#b00020; }
+  footer { margin-top:28px; color:var(--muted); font-size:.82rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Atlas</h1>
+  <p class="sub" id="sub">Ask a research question. Every sentence in the answer is checked against a quoted passage.</p>
+  <div class="notice" id="disclaimer">Loading…</div>
+  <form id="form">
+    <input id="q" maxlength="300" placeholder="e.g. Does vitamin D supplementation reduce fractures?" autocomplete="off" aria-label="Question">
+    <button class="primary" id="ask" type="submit">Ask</button>
+    <button class="secondary" id="search" type="button" title="Show the retrieved passages without calling a language model">Passages only</button>
+  </form>
+  <div class="samples" id="samples"></div>
+  <div id="out"></div>
+  <footer id="foot"></footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+async function info() {
+  try {
+    const r = await fetch("/api/info");
+    if (!r.ok) throw new Error((await r.json()).detail || r.statusText);
+    const d = await r.json();
+    $("disclaimer").textContent = d.disclaimer;
+    $("foot").textContent = `${d.documents} abstracts, ${d.chunks} passages · ${d.collection} · model ${d.generation_model}` +
+      (d.generation_enabled ? ` · ${d.asks_remaining_today} questions left today` : " · answer generation is off on this server");
+    if (!d.generation_enabled) $("ask").disabled = true;
+    $("samples").innerHTML = d.sample_questions.map(q => `<button class="chip" type="button">${esc(q)}</button>`).join("");
+    document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("q").value = b.textContent; });
+  } catch (e) {
+    $("disclaimer").innerHTML = `<span class="err">Atlas is starting or unavailable: ${esc(e.message)}</span>`;
+  }
+}
+
+function passagesHtml(passages) {
+  return passages.map(p => `<div class="passage" id="p${p.id}">
+      <div class="meta">[${p.id}] ${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">PubMed ${esc(p.source.replace(".txt",""))}</a>` : esc(p.source)} · rerank score ${p.rerank_score}</div>
+      ${esc(p.text)}</div>`).join("");
+}
+
+function render(d, mode) {
+  let html = "";
+  if (mode === "ask") {
+    const claims = d.claims.map(c => `<div class="claim">${esc(c.text)}${[...new Set(c.citations.map(x => x.passage_id))]
+      .map(id => `<span class="cite" data-p="${id}">[${id}]</span>`).join("")}</div>`).join("");
+    const withheld = (d.withheld || []).map(w => `<div class="withheld">Withheld: “${esc(w.claim)}” (${esc((w.reasons||[]).join("; "))})</div>`).join("");
+    html += `<div class="card"><div class="status">${esc(d.status.replace("_"," "))}${d.cached ? " · cached" : ""}</div>
+      ${claims || `<p>${esc(d.answer)}</p>`}${d.reason && !claims ? `<p class="meta">${esc(d.reason)}</p>` : ""}${withheld}
+      <div class="meta">${esc(d.model)} · ${d.usage.input_tokens}+${d.usage.output_tokens} tokens · ${Math.round(d.timings_ms.total || 0)} ms</div></div>`;
+  }
+  html += `<div class="card"><div class="status">Retrieved passages</div>${passagesHtml(d.passages)}</div>`;
+  $("out").innerHTML = html;
+  document.querySelectorAll(".cite").forEach(el => el.onclick = () => {
+    document.querySelectorAll(".passage").forEach(p => p.classList.remove("hl"));
+    const t = $("p" + el.dataset.p); if (t) { t.classList.add("hl"); t.scrollIntoView({behavior:"smooth", block:"center"}); }
+  });
+}
+
+async function run(mode) {
+  const question = $("q").value.trim();
+  if (question.length < 3) return;
+  $("ask").disabled = $("search").disabled = true;
+  $("out").innerHTML = `<div class="card meta">${mode === "ask" ? "Retrieving evidence and checking each claim…" : "Retrieving…"}</div>`;
+  try {
+    const r = await fetch(mode === "ask" ? "/api/ask" : "/api/search", {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(typeof d.detail === "string" ? d.detail : "Invalid question.");
+    render(d, mode);
+  } catch (e) {
+    $("out").innerHTML = `<div class="card err">${esc(e.message)}</div>`;
+  } finally {
+    $("ask").disabled = $("search").disabled = false; info();
+  }
+}
+
+$("form").onsubmit = (e) => { e.preventDefault(); run("ask"); };
+$("search").onclick = () => run("search");
+info();
+</script>
+</body>
+</html>
