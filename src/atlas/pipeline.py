@@ -7,7 +7,8 @@ from time import perf_counter
 from .chunking import Chunk, split_tokens
 from .config import AtlasConfig
 from .context import Passage, pack_context
-from .generation import Generator, GenerationResult
+from .generation import GenerationResult, make_generator
+from .support import build_support_checker
 from .ingestion import Document, load_documents
 from .retrieval import Retriever
 from .reranking import Reranker
@@ -48,18 +49,21 @@ class Atlas:
             self.config.embedding_model, cache_dir=cache_dir
         )
         self.reranker = reranker or Reranker(self.config.reranking_model)
-        self.generator = generator or Generator(
-            self.config.generation_model, max_output_tokens=self.config.max_output_tokens
+        self.generator = generator or make_generator(
+            self.config.generation_model, provider=self.config.generation_provider or None,
+            max_output_tokens=self.config.max_output_tokens,
+            effort=self.config.generation_effort or None,
+            support_checker=build_support_checker(self.config.support_check),
         )
         if encoding is None:
             import tiktoken
             try:
                 encoding = tiktoken.encoding_for_model(self.config.generation_model)
             except KeyError:
-                raise ValueError(
-                    "No known tokenizer for this generation model. Supply an encoding "
-                    "explicitly when constructing Atlas."
-                ) from None
+                # Newer OpenAI models and all Claude models are unknown to tiktoken.
+                # o200k_base is only used to budget the packed context, so a close
+                # approximation is fine; context_tokens leaves headroom.
+                encoding = tiktoken.get_encoding("o200k_base")
         self.encoding = encoding
         self.index_ms = 0.0
 
@@ -104,9 +108,28 @@ class Atlas:
             "context": (finished - reranked_at) * 1000,
         })
 
+    def evidence_gate(self, result: SearchResult) -> str | None:
+        """Reason to abstain before generation, or None to proceed."""
+        threshold = self.config.min_rerank_score
+        if threshold is None or not result.passages:
+            return None
+        best = max(passage.score for passage in result.passages)
+        if best < threshold:
+            return (f"The best passage scored {best:.2f}, below the evidence threshold "
+                    f"{threshold:.2f}; Atlas did not ask the model.")
+        return None
+
     def generate(self, result: SearchResult) -> SearchResult:
         start = perf_counter()
-        result.generation = self.generator.generate(result.question, result.passages)
+        gate = self.evidence_gate(result)
+        if gate:
+            result.generation = GenerationResult(
+                status="insufficient_evidence", reason=gate,
+                model=getattr(self.generator, "model", ""),
+                provider=getattr(self.generator, "provider", ""),
+            )
+        else:
+            result.generation = self.generator.generate(result.question, result.passages)
         result.timings_ms["generation"] = (perf_counter() - start) * 1000
         result.timings_ms["total"] = sum(
             value for key, value in result.timings_ms.items() if key != "total"

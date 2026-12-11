@@ -698,8 +698,11 @@ Atlas currently distinguishes:
 answered
 insufficient_evidence
 invalid_evidence
+unsupported
 refused
 ```
+
+`unsupported` (v2) means every claim passed the quote check but failed the claim-to-passage support check described below.
 
 Transport failures and incomplete API responses raise a separate generation error.
 
@@ -732,6 +735,15 @@ The current validation establishes source and quote integrity.
 Semantic support remains a separate evaluation problem.
 
 Future work should measure entailment explicitly rather than pretending that citation presence solves it.
+
+### v2: claim-to-passage support check
+
+v2 adds a support check after the quote check, run per claim (`ATLAS_SUPPORT_CHECK`):
+
+- `lexical` (default, no model): numbers in the claim must appear in the cited quotes, a negated claim needs negated evidence, and most key terms must be covered by the cited passages.
+- `nli` (optional): an NLI cross-encoder must judge that the cited evidence entails the claim.
+
+A claim that fails is withheld and listed with its reason. The remaining verified claims are shown. If none remain, Atlas abstains. The adversarial "600 students" case above is now caught. Faithfulness and answer relevancy are scored separately with RAGAS (`evaluate --ragas`), because a heuristic check is still not proof of entailment. Decisions and the plan are in [docs/V2_DECISIONS.md](docs/V2_DECISIONS.md).
 
 ---
 
@@ -1233,13 +1245,19 @@ The first retrieval run may download the two MiniLM model weights.
 
 ```text
 OPENAI_API_KEY=
+ANTHROPIC_API_KEY=
 ATLAS_GENERATION_MODEL=gpt-4.1-mini-2025-04-14
+ATLAS_SUPPORT_CHECK=lexical
+ATLAS_MIN_RERANK_SCORE=
+ATLAS_JUDGE_MODEL=
 
 OPENALEX_API_KEY=
 CROSSREF_CONTACT_EMAIL=
 ```
 
-`OPENAI_API_KEY` is optional and only needed for generation.
+`OPENAI_API_KEY` is optional and only needed for generation with OpenAI models.
+
+Setting `ATLAS_GENERATION_MODEL` to a `claude-*` model switches generation to Claude. Use `ant auth login` or `ANTHROPIC_API_KEY` for credentials. `ATLAS_MIN_RERANK_SCORE` abstains before any model call when retrieval is weak; `evaluate` suggests a value. See `.env.example` for every option.
 
 `OPENALEX_API_KEY` is optional.
 
@@ -1291,6 +1309,21 @@ Generation during evaluation is opt-in with:
 
 ```text
 --generate
+```
+
+## Run the PubMedQA benchmark (v2)
+
+200 cases built from PubMedQA's expert-labelled set (MIT): 150 answerable over 950 abstracts and 50 held out, which Atlas should abstain on. There is a 50/150 dev/test split. Every metric has a 95% interval. Rebuild with `scripts/build_pubmedqa_eval.py`.
+
+```bash
+# Retrieval only, free
+python -m src.atlas.cli evaluate   --documents data/pubmedqa/corpus   --cases data/pubmedqa/cases.json   --split test   --output reports/pubmedqa-retrieval.json
+
+# Model bakeoff on dev (paid)
+ATLAS_GENERATION_MODEL=claude-haiku-5-5 python -m src.atlas.cli evaluate   --documents data/pubmedqa/corpus   --cases data/pubmedqa/cases.json   --split dev   --generate   --output reports/dev-haiku.json
+
+# RAGAS faithfulness and answer relevancy (pip install -r requirements-eval.txt; judge calls are paid)
+python -m src.atlas.cli evaluate   --documents data/pubmedqa/corpus   --cases data/pubmedqa/cases.json   --split dev   --ragas   --output reports/dev-ragas.json
 ```
 
 ---
@@ -1546,12 +1579,13 @@ The structured generation layer is implemented and covered by automated tests us
 - [ ] inter-rater agreement
 - [ ] pooled dense + reranked judgments
 - [ ] held-out evaluation questions
+- [x] 200-question public biomedical set with dev/test split and 95% intervals (PubMedQA, v2)
 
 ## Next — semantic support
 
-- [ ] entailment-oriented checks
+- [x] entailment-oriented checks (lexical + optional NLI, v2)
 - [ ] contradiction detection
-- [ ] claim-to-source support metrics
+- [x] claim-to-source support metrics (claim support rate, RAGAS faithfulness, v2)
 - [ ] adversarial faithfulness cases
 
 ## Future

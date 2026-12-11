@@ -1,0 +1,2252 @@
+[
+  {
+    "id": "pubmedqa-10223070",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is perforation of the appendix a risk factor for tubal infertility and ectopic pregnancy?",
+    "answerable": true,
+    "expected_sources": [
+      "10223070.txt"
+    ],
+    "reference_answer": "The methodologic weaknesses of the studies do not permit acceptance of increased risk of tubal pregnancy or infertility as a consequence of perforation of the appendix, so a causal relationship cannot be supported by the data currently available. Only a well-designed case-control study with unbiased ascertainment of exposure and adjustment for confounding variables will provide a definitive answer.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-10490564",
+    "dataset": "pubmedqa-pqal",
+    "query": "Hypotension in patients with coronary disease: can profound hypotensive events cause myocardial ischaemic events?",
+    "answerable": true,
+    "expected_sources": [
+      "10490564.txt"
+    ],
+    "reference_answer": "In patients with ischaemic heart disease and hypotension, symptomatic and silent ischaemia occurred in a temporally causal relation with hypotension, particularly for diastolic pressures, suggesting that patients with coronary disease may be susceptible to ischaemic events incurred as a result of low blood pressure caused by excessive hypotensive drug treatment.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-10575390",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do follow-up recommendations for abnormal Papanicolaou smears influence patient adherence?",
+    "answerable": true,
+    "expected_sources": [
+      "10575390.txt"
+    ],
+    "reference_answer": "Adherence to follow-up was low in this family planning clinic population, no matter what type of follow-up was advised. Adherence was improved by the use of up to 3 reminders. Allocating resources to effective methods for improving adherence to follow-up of abnormal results may be more important than which follow-up procedure is recommended.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-10605400",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is the international normalised ratio (INR) reliable?",
+    "answerable": true,
+    "expected_sources": [
+      "10605400.txt"
+    ],
+    "reference_answer": "No technical problems associated with INR testing within primary care were uncovered. Discrepant INR results are as problematic in hospital settings as they are in primary care. These data highlight the failings of the INR to standardise when different techniques and reagents are used, an issue which needs to be resolved. For primary care to become more involved in therapeutic oral anticoagulation monitoring, close links are needed between hospital laboratories and practices, particularly with regard to training and quality assurance.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-10732884",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does coronary angiography before emergency aortic surgery affect in-hospital mortality?",
+    "answerable": true,
+    "expected_sources": [
+      "10732884.txt"
+    ],
+    "reference_answer": "These data indicate that determination of coronary anatomy may not impact on survival in patients undergoing emergency surgery of the aorta and support the concept that once diagnosed, patients should proceed as quickly as possible to surgery.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-10834864",
+    "dataset": "pubmedqa-pqal",
+    "query": "Risk factors for avascular necrosis of bone in patients with systemic lupus erythematosus: is there a role for antiphospholipid antibodies?",
+    "answerable": true,
+    "expected_sources": [
+      "10834864.txt"
+    ],
+    "reference_answer": "Incorporating an adjustment for corticosteroid use we were unable to show a link between the presence of aPL and the development of AVN in patients with SLE.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-11146778",
+    "dataset": "pubmedqa-pqal",
+    "query": "Risk stratification in emergency surgical patients: is the APACHE II score a reliable marker of physiological impairment?",
+    "answerable": true,
+    "expected_sources": [
+      "11146778.txt"
+    ],
+    "reference_answer": "For risk stratification in emergency surgical patients, it is essential to measure the APACHE II score before surgical treatment. Longitudinal APACHE II scoring reveals continuous improvement of the score in surviving patients but has no therapeutic relevance in the individual patient.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-11413427",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does transverse apex coincide with coronal apex levels (regional or global) in adolescent idiopathic scoliosis?",
+    "answerable": true,
+    "expected_sources": [
+      "11413427.txt"
+    ],
+    "reference_answer": "This study demonstrated that the regional or global apex of a given curve is the most rotated level in only a minority of the curves. The most rotated level may be as far as two levels from the global apex and one level from the regional apex.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-11458136",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does managed care enable more low income persons to identify a usual source of care?",
+    "answerable": true,
+    "expected_sources": [
+      "11458136.txt"
+    ],
+    "reference_answer": "Having a usual physician can be an effective tool in improving access to care for low-income populations, although it is most effective when combined with insurance coverage. However, the effectiveness of managed care in linking more low-income persons to a medical home is uncertain, and may have unintended consequences for uninsured persons.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-11483547",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does the aggressive use of polyvalent antivenin for rattlesnake bites result in serious acute side effects?",
+    "answerable": true,
+    "expected_sources": [
+      "11483547.txt"
+    ],
+    "reference_answer": "The administration of polyvalent Crotalidae antivenin is safe. Acute hypersensitivity, when it occurs, consists solely in most cases of urticaria. Serious side effects are uncommon.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-11555508",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do inhaled corticosteroids affect perception of dyspnea during bronchoconstriction in asthma?",
+    "answerable": true,
+    "expected_sources": [
+      "11555508.txt"
+    ],
+    "reference_answer": "We have shown that eosinophilic inflammation of the airway wall may increase PD and that the association of eosinophil counts with ICSs may result in lessening the PD.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-11888773",
+    "dataset": "pubmedqa-pqal",
+    "query": "Stage I non-small cell lung carcinoma: really an early stage?",
+    "answerable": true,
+    "expected_sources": [
+      "11888773.txt"
+    ],
+    "reference_answer": "Despite advances in early diagnosis and surgical technique, 5-year survival of stage I non-small cell lung carcinoma remains low as compared to survival of other solid organ neoplasm. Tumour size<or=3cm, adenocarcinoma histologic type and negative bronchial resection margins were associated with a more favourable outcome in our patient population. More effective multimodality treatments are needed to increase survival rates.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-11943048",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does receipt of hospice care in nursing homes improve the management of pain at the end of life?",
+    "answerable": true,
+    "expected_sources": [
+      "11943048.txt"
+    ],
+    "reference_answer": "Findings suggest that analgesic management of daily pain is better for nursing home residents enrolled in hospice than for those not enrolled in hospice.The prescribing practices portrayed by this study reveal that many dying nursing home residents in daily pain are receiving no analgesic treatment or are receiving analgesic treatment inconsistent with AMDA and other pain management guidelines. Improving the analgesic management of pain in nursing homes is essential if high-quality end-of-life care in nursing homes is to be achieved.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-12040336",
+    "dataset": "pubmedqa-pqal",
+    "query": "Cardiogenic shock complicating acute myocardial infarction in elderly patients: does admission to a tertiary center improve survival?",
+    "answerable": true,
+    "expected_sources": [
+      "12040336.txt"
+    ],
+    "reference_answer": "In a community-based cohort, patients with acute myocardial infarction complicated by cardiogenic shock did not have significantly different adjusted 30-day and 1-year mortality, irrespective of the revascularization capabilities of the admitting hospital.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-12090319",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is there a need for pelvic CT scan in cases of renal cell carcinoma?",
+    "answerable": true,
+    "expected_sources": [
+      "12090319.txt"
+    ],
+    "reference_answer": "Pelvic CT does not offer additional information in the vast majority of cases with RCC and should be performed selectively. Thus the cost of diagnostic imaging in RCC can be reduced.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-12142826",
+    "dataset": "pubmedqa-pqal",
+    "query": "Pertrochanteric fractures: is there an advantage to an intramedullary nail?",
+    "answerable": true,
+    "expected_sources": [
+      "12142826.txt"
+    ],
+    "reference_answer": "There is no advantage to an intramedullary nail versus a sliding compression hip screw for low-energy pertrochanteric fractures AO/OTA 31-A1 and A2, specifically with its increased cost and lack of evidence to show decreased complications or improved patient outcome.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-12145243",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are lower fasting plasma glucose levels at diagnosis of type 2 diabetes associated with improved outcomes?",
+    "answerable": true,
+    "expected_sources": [
+      "12145243.txt"
+    ],
+    "reference_answer": "People presenting with type 2 diabetes with lower initial glycemia who may be earlier in the course of their disease had fewer adverse clinical outcomes despite similar glycemic progression. Since most such people are asymptomatic at diagnosis, active case detection programs would be required to identify them.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-12377809",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is anorectal endosonography valuable in dyschesia?",
+    "answerable": true,
+    "expected_sources": [
+      "12377809.txt"
+    ],
+    "reference_answer": "Linear anorectal endosonography demonstrated incomplete or even absent relaxation of the anal sphincter and the m. puborectalis during a defecation movement in the majority of our patients with dyschesia. This study highlights the value of this elegant ultrasonographic technique in the diagnosis of \"pelvic floor dyssynergia\" or \"anismus\".",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-12855939",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is ankle/arm pressure predictive for cardiovascular mortality in older patients living in nursing homes?",
+    "answerable": true,
+    "expected_sources": [
+      "12855939.txt"
+    ],
+    "reference_answer": "The prevalence of PAD is high in nursing home residents. AAI is not predictive for IHD mortality in this population. In very frail elderly traditional risk factors and PAD are less important predictors of death compared to poor functional status, nutritional factors and previous cardiovascular disease.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-12920330",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do somatic complaints predict subsequent symptoms of depression?",
+    "answerable": true,
+    "expected_sources": [
+      "12920330.txt"
+    ],
+    "reference_answer": "Our findings suggest that somatic complaints may represent one, but not necessarily the most important, risk factor for the subsequent development of depressive symptoms in women in nonclinical populations. The results also highlight the importance of including social variables in studies on women's depression as well as conducting additional research to further examine predictors of depressive symptoms in men.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-14518645",
+    "dataset": "pubmedqa-pqal",
+    "query": "Injury and poisoning mortality among young men--are there any common factors amenable to prevention?",
+    "answerable": true,
+    "expected_sources": [
+      "14518645.txt"
+    ],
+    "reference_answer": "Alcohol and drug use are important contributory factors to injury and poisoning deaths. More research is needed into the effects of unemployment and being single on the health of young men, and to investigate the motivations behind risk taking and self-destructive behaviour.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-14627582",
+    "dataset": "pubmedqa-pqal",
+    "query": "Double reading of barium enemas: is it necessary?",
+    "answerable": true,
+    "expected_sources": [
+      "14627582.txt"
+    ],
+    "reference_answer": "Although feasible, double reading of barium enemas does not improve sensitivity for detection of polyps and produces a higher false-positive rate.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-14692023",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is breast cancer survival improving?",
+    "answerable": true,
+    "expected_sources": [
+      "14692023.txt"
+    ],
+    "reference_answer": "For these cohorts of patients, the authors present data suggesting that the prognosis for patients with recurrent breast cancer improved between 1974 and 2000.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-14968373",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can CT predict the level of CSF block in tuberculous hydrocephalus?",
+    "answerable": true,
+    "expected_sources": [
+      "14968373.txt"
+    ],
+    "reference_answer": "CT is therefore not useful in determining the level of CSF block in TBM. Air-encephalography remains the most reliable way of determining the level of CSF obstruction.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-14992556",
+    "dataset": "pubmedqa-pqal",
+    "query": "Artefacts in 24-h pharyngeal and oesophageal pH monitoring: is simplification of pH data analysis feasible?",
+    "answerable": true,
+    "expected_sources": [
+      "14992556.txt"
+    ],
+    "reference_answer": "Leaving out the period of intake of meals and beverages from the raw pH data might be the second best test after the time-consuming visual correction with a small chance of undetected gastropharyngeal reflux. For scientific purposes and when in doubt, it remains necessary to review the computer-generated data manually to discover every gastropharyngeal reflux event.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15151701",
+    "dataset": "pubmedqa-pqal",
+    "query": "Profiling quality of care: Is there a role for peer review?",
+    "answerable": true,
+    "expected_sources": [
+      "15151701.txt"
+    ],
+    "reference_answer": "For conditions with a well-developed quality of care evidence base, such as hypertension and diabetes, a single structured implicit review to assess the quality of care over a period of time is moderately reliable. This method could be a reasonable complement or alternative to explicit indicator approaches for assessing and comparing quality of care. Structured implicit review, like explicit quality measures, must be used more cautiously for illnesses for which the evidence base is less well developed, such as COPD and acute, short-course illnesses.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15466981",
+    "dataset": "pubmedqa-pqal",
+    "query": "Prostate-specific antigen and free prostate-specific antigen in the early detection of prostate cancer: do combination tests improve detection?",
+    "answerable": true,
+    "expected_sources": [
+      "15466981.txt"
+    ],
+    "reference_answer": "Tests combining total and percent free PSA show modest overall improvements over total PSA. However, utilization of percent free PSA below a PSA threshold of 4 ng/mL could translate into a practically important reduction in unnecessary biopsies without sacrificing cancers detected.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-15488260",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is the type of remission after a major depressive episode an important risk factor to relapses in a 4-year follow up?",
+    "answerable": true,
+    "expected_sources": [
+      "15488260.txt"
+    ],
+    "reference_answer": "At medium term, relapse rates for a major depressive episode are high. Partial remission after a depressive episode seems to be an important predictive factor for relapses in a 4-year follow-up.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15528969",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is expert breast pathology assessment necessary for the management of ductal carcinoma in situ ?",
+    "answerable": true,
+    "expected_sources": [
+      "15528969.txt"
+    ],
+    "reference_answer": "Expert breast pathology assessments continue to be necessary in the management of DCIS.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15687156",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can normal knee kinematics be restored with unicompartmental knee replacement?",
+    "answerable": true,
+    "expected_sources": [
+      "15687156.txt"
+    ],
+    "reference_answer": "In this in vitro cadaver study, the tricompartmental replacement significantly changed knee kinematics while the unicompartmental replacement preserved normal knee kinematics.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15774570",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does increased use of private health care reduce the demand for NHS care?",
+    "answerable": true,
+    "expected_sources": [
+      "15774570.txt"
+    ],
+    "reference_answer": "Increased private health care activity does not reduce the demand for NHS care: NHS and private referral rates were positively associated with each other after adjusting for age, deprivation and practice.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15841770",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do inhaled steroids differ from cromones in terms of hospital admission rates for asthma in children?",
+    "answerable": true,
+    "expected_sources": [
+      "15841770.txt"
+    ],
+    "reference_answer": "Our results suggest that inhaled steroids are better than cromones in preventing admissions for asthma when two provinces with different practices for maintenance medication of steady-state asthma were compared.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-15995461",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do some U.S. states have higher/lower injury mortality rates than others?",
+    "answerable": true,
+    "expected_sources": [
+      "15995461.txt"
+    ],
+    "reference_answer": "Group 1 states are likely to exhibit above-average rates for most other categories of injury death, whereas group 2 states are even more likely to exhibit below-average rates for most other categories of injury death.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16097998",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is coeliac disease screening in risk groups justified?",
+    "answerable": true,
+    "expected_sources": [
+      "16097998.txt"
+    ],
+    "reference_answer": "Long-term dietary compliance in screen-detected patients was good. Quality of life and bone mineral density were comparable with those in non-coeliac subjects and the general population. Active screening in coeliac disease risk groups seems to be reasonable rather than harmful.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16147837",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is grandmultiparity an independent risk factor for adverse perinatal outcomes?",
+    "answerable": true,
+    "expected_sources": [
+      "16147837.txt"
+    ],
+    "reference_answer": "Grandmultiparous women had increased maternal and neonatal morbidity, and neonatal mortality even after controlling for confounders, suggesting a need for closer observation than regular multiparous patients during labor and delivery.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16155169",
+    "dataset": "pubmedqa-pqal",
+    "query": "Percutaneous ethanol injection for benign cystic thyroid nodules: is aspiration of ethanol-mixed fluid advantageous?",
+    "answerable": true,
+    "expected_sources": [
+      "16155169.txt"
+    ],
+    "reference_answer": "Percutaneous ethanol injection without aspiration of ethanol-mixed fluid seems to be the preferable method of treatment of benign cystic thyroid nodules from the perspective of both the physician and the patient.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16319544",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is high-sensitivity C-reactive protein associated with carotid atherosclerosis in healthy Koreans?",
+    "answerable": true,
+    "expected_sources": [
+      "16319544.txt"
+    ],
+    "reference_answer": "Both hsCRP levels and the carotid IMT were strongly correlated with conventional cardiovascular risk factors, but there was no independent association between hsCRP levels and carotid IMT in healthy Korean adults.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16392897",
+    "dataset": "pubmedqa-pqal",
+    "query": "BCRABL transcript detection by quantitative real-time PCR : are correlated results possible from homebrew assays?",
+    "answerable": true,
+    "expected_sources": [
+      "16392897.txt"
+    ],
+    "reference_answer": "These results suggest that quantitative real-time PCR assays for BCRABL detection can be comparable between laboratories despite significant differences in methodologies if the same positive control cell line and quality control gene are used. It is imperative that some level of assay standardization be adopted between laboratories, not only for patients who are monitored at different facilities, but also for larger investigative studies in which hematologic, cytogenetic and molecular responses are to be compared.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16432652",
+    "dataset": "pubmedqa-pqal",
+    "query": "Transgastric endoscopic splenectomy: is it possible?",
+    "answerable": true,
+    "expected_sources": [
+      "16432652.txt"
+    ],
+    "reference_answer": "Transgastric endoscopic splenectomy in a porcine model appears technically feasible. Additional long-term survival experiments are planned.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16778275",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is routine chest radiography after transbronchial biopsy necessary?",
+    "answerable": true,
+    "expected_sources": [
+      "16778275.txt"
+    ],
+    "reference_answer": "We conclude that routine CXR after bronchoscopy with TBB is necessary only in patients with symptoms suggestive of pneumothorax. In asymptomatic patients, pneumothorax is rare and usually small, so routine CXR is not necessary in this category of patients.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-16909975",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can dose reduction to one parotid gland prevent xerostomia?",
+    "answerable": true,
+    "expected_sources": [
+      "16909975.txt"
+    ],
+    "reference_answer": "Minimising the radiation dose to one of the parotid glands with the help of IMRT in patients with advanced head and neck cancers can prevent xerostomia in most patients and parotid scintigraphy is a useful method of documenting xerostomia.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-16968183",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is laparoscopic cholecystectomy safe and acceptable as a day case procedure?",
+    "answerable": true,
+    "expected_sources": [
+      "16968183.txt"
+    ],
+    "reference_answer": "Day case laparoscopic cholecystectomy is safe, feasible, and cost-effective when patients are carefully selected. It provides good patient satisfaction.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-16968876",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is a patient's self-reported health-related quality of life a prognostic factor for survival in non-small-cell lung cancer patients?",
+    "answerable": true,
+    "expected_sources": [
+      "16968876.txt"
+    ],
+    "reference_answer": "The results suggest that patients' self-reported HRQOL provide independent prognostic information for survival. This finding supports the collection of such data in routine clinical practice.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17244100",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can patient coaching reduce racial/ethnic disparities in cancer pain control?",
+    "answerable": true,
+    "expected_sources": [
+      "17244100.txt"
+    ],
+    "reference_answer": "Patient coaching offers promise as a means of reducing racial/ethnic disparities in pain control. Larger studies are needed to validate these findings and to explore possible mechanisms.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17274051",
+    "dataset": "pubmedqa-pqal",
+    "query": "Metastatic carcinoma to the cervical nodes from an unknown head and neck primary site: Is there a need for neck dissection?",
+    "answerable": true,
+    "expected_sources": [
+      "17274051.txt"
+    ],
+    "reference_answer": "In our experience, definitive radiotherapy to the neck and the potential mucosal sites, whether preceded by neck dissection or not, is effective to achieve a good local control rate in the unknown primary cancer of the head and neck. The indication for neck dissection, in particular for early nodal stage, is controversial.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17276801",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can elevated troponin I levels predict complicated clinical course and inhospital mortality in patients with acute pulmonary embolism?",
+    "answerable": true,
+    "expected_sources": [
+      "17276801.txt"
+    ],
+    "reference_answer": "Our results indicate that elevated cTnI levels are associated with higher risk for inhospital mortality and complicated clinical course. Troponin I may play an important role for the risk assessment of patients with PE. The idea that an elevation in cTnI levels is a valuable parameter for the risk stratification of patients with PE needs to be examined in larger prospective studies.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17355582",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does ambulatory process of care predict health-related quality of life outcomes for patients with chronic disease?",
+    "answerable": true,
+    "expected_sources": [
+      "17355582.txt"
+    ],
+    "reference_answer": "The use of instrumental variables allowed us to demonstrate a significant relationship between better ambulatory process of care and better health-related quality of life. This finding underscores the importance of efforts to improve the process of care.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17403428",
+    "dataset": "pubmedqa-pqal",
+    "query": "Recurrent spontaneous abortion and skewed X-inactivation: is there an association?",
+    "answerable": true,
+    "expected_sources": [
+      "17403428.txt"
+    ],
+    "reference_answer": "Skewed X-inactivation is not associated with recurrent spontaneous abortion but is associated with increasing maternal age.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17429333",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does menopausal transition affect the quality of life?",
+    "answerable": true,
+    "expected_sources": [
+      "17429333.txt"
+    ],
+    "reference_answer": "This longitudinal study found no significant effect of menopausal transition on quality of life among Taiwanese women. The decline in the role limitations due to emotional problems was related to vasomotor symptoms.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17601244",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are there associations of health status, disease activity and damage in SLE patients?",
+    "answerable": true,
+    "expected_sources": [
+      "17601244.txt"
+    ],
+    "reference_answer": "The present study, which is based on internationally accepted assessment tools for SLE patients, shows a significant relationship between increased disease activity and reduced physical function. This result emphasizes the importance of optimizing treatment aiming at reducing disease activity.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-17894828",
+    "dataset": "pubmedqa-pqal",
+    "query": "Serum angiotensin-converting enzyme and frequency of severe hypoglycaemia in Type 1 diabetes: does a relationship exist?",
+    "answerable": true,
+    "expected_sources": [
+      "17894828.txt"
+    ],
+    "reference_answer": "The present survey showed a weak relationship between serum ACE and the frequency of SH, the clinical relevance of which is unclear. This limits the proposed role for serum ACE as an index of risk for SH.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17940352",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does HER2 immunoreactivity provide prognostic information in locally advanced urothelial carcinoma patients receiving adjuvant M-VEC chemotherapy?",
+    "answerable": true,
+    "expected_sources": [
+      "17940352.txt"
+    ],
+    "reference_answer": "HER2 immunoreactivity might have a limited prognostic value for advanced urothelial carcinoma patients with adjuvant M-VEC.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-17971187",
+    "dataset": "pubmedqa-pqal",
+    "query": "Cholesterol screening in school children: is family history reliable to choose the ones to screen?",
+    "answerable": true,
+    "expected_sources": [
+      "17971187.txt"
+    ],
+    "reference_answer": "We suggest that regardless of family history, all children over 5 years should be screened for hyperlipidemia. Education about hyperlipidemia and precautions for its complications should be given to both children and families. The best and easiest way to reach children is to screen them at schools. School is also a good place for education of children about hyperlipidemia and risk factors.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18041059",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do adjuvant aromatase inhibitors increase the cardiovascular risk in postmenopausal women with early breast cancer?",
+    "answerable": true,
+    "expected_sources": [
+      "18041059.txt"
+    ],
+    "reference_answer": "According to the results from this meta-analysis, the risk of grade 3 and 4 CVAEs in patients who were receiving AIs was higher compared with the risk in patients who were receiving tamoxifen, and the difference reached statistical significance. However, the AD was relatively low, and from 160 to 180 patients had to be treated to produce 1 event.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-18158048",
+    "dataset": "pubmedqa-pqal",
+    "query": "Histologic evaluation of the testicular remnant associated with the vanishing testes syndrome: is surgical management necessary?",
+    "answerable": true,
+    "expected_sources": [
+      "18158048.txt"
+    ],
+    "reference_answer": "In our review, we identified that a significant number of testicular remnants associated with the vanishing testes syndrome can harbor viable germ cell elements or seminiferous tubules. The exact fate of these residual elements remains unknown; however, there may exist the potential for malignant transformation. Given the potential for malignant degeneration, we believe that these remnants should be removed.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18243752",
+    "dataset": "pubmedqa-pqal",
+    "query": "Should chest wall irradiation be included after mastectomy and negative node breast cancer?",
+    "answerable": true,
+    "expected_sources": [
+      "18243752.txt"
+    ],
+    "reference_answer": "Post-mastectomy radiotherapy should be discussed for a sub-group of node-negative patients with predictors factors of local failure such as age<or = 40 years and larger tumour size.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-18307476",
+    "dataset": "pubmedqa-pqal",
+    "query": "Upstream solutions: does the supplemental security income program reduce disability in the elderly?",
+    "answerable": true,
+    "expected_sources": [
+      "18307476.txt"
+    ],
+    "reference_answer": "Income support policy may be a significant new lever for improving population health, especially that of lower-income persons. Even though the findings are robust, further analyses are needed to confirm their reliability. Future research should examine a variety of different income support policies, as well as whether a broader range of social and economic policies affect health.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-18378554",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are wandering and physically nonaggressive agitation equivalent?",
+    "answerable": true,
+    "expected_sources": [
+      "18378554.txt"
+    ],
+    "reference_answer": "Findings depict wandering and PNA as overlapping, but nonequivalent phenomena. Evidence supporting construct validity of wandering was more robust than that for PNA. Results have implications for accuracy in scientific and clinical detection and labeling of wandering and agitation.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18594195",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do older patients who refuse to participate in a self-management intervention in the Netherlands differ from older patients who agree to participate?",
+    "answerable": true,
+    "expected_sources": [
+      "18594195.txt"
+    ],
+    "reference_answer": "As in many studies, the refusal rate in this study is high, and seems to be related to physical mobility restrictions, travel distance and, partly, to availability of emotional support. These findings may be used to make the recruitment process more effective - for example, by offering transport to the location of the intervention.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-18603989",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can homemade alcohol (Raksi) be useful for preserving dead bodies?",
+    "answerable": true,
+    "expected_sources": [
+      "18603989.txt"
+    ],
+    "reference_answer": "It is concluded from the study that this knowledge if applied to dead human subjects, may preserve dead bodies temporarily allowing delayed funeral.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18667100",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do risk factors for suicidal behavior differ by affective disorder polarity?",
+    "answerable": true,
+    "expected_sources": [
+      "18667100.txt"
+    ],
+    "reference_answer": "Bipolarity does not independently influence risk of suicidal behavior or alter the influence of well-established suicide risk factors within affective disorders. Suicide risk assessment strategies may continue to appraise these common risk factors without regard to mood polarity.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18800356",
+    "dataset": "pubmedqa-pqal",
+    "query": "The FOOTSTEP self-management foot care programme: are rheumatoid arthritis patients physically able to participate?",
+    "answerable": true,
+    "expected_sources": [
+      "18800356.txt"
+    ],
+    "reference_answer": "Just over half the patients in this present cohort may be physically able to undertake some aspects of self-managed foot care, including nail clipping and filing, callus filing and daily hygiene and inspection.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-18847643",
+    "dataset": "pubmedqa-pqal",
+    "query": "Therapeutic anticoagulation in the trauma patient: is it safe?",
+    "answerable": true,
+    "expected_sources": [
+      "18847643.txt"
+    ],
+    "reference_answer": "Trauma patients have a significant complication rate related to anticoagulation therapy, and predicting which patients will develop a complication remains unclear. Prospective studies are needed to determine which treatment regimen, if any, is appropriate to safely anticoagulate this high risk population.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-18948835",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does somatostatin confer insulinostatic effects of neuromedin u in the rat pancreas?",
+    "answerable": true,
+    "expected_sources": [
+      "18948835.txt"
+    ],
+    "reference_answer": "Neuromedin U reduces insulin and increases somatostatin secretion. Blockade of somatostatin action abolishes the inhibition of insulin secretion by NmU. The results of the study suggest that somatostatin mediates the inhibitory action of NmU on insulin secretion.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-19268855",
+    "dataset": "pubmedqa-pqal",
+    "query": "Application of computer-aided diagnosis (CAD) in MR-mammography (MRM): do we really need whole lesion time curve distribution analysis?",
+    "answerable": true,
+    "expected_sources": [
+      "19268855.txt"
+    ],
+    "reference_answer": "The integration of whole-lesion dynamic data tends to improve specificity. However, no statistical significance backs up this finding.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19406119",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does telmisartan prevent hepatic fibrosis in rats with alloxan-induced diabetes?",
+    "answerable": true,
+    "expected_sources": [
+      "19406119.txt"
+    ],
+    "reference_answer": "Results suggest that telmisartan may reduce type-I diabetes mellitus-induced hepatic injury by suppressing activated hepatic stellate cells through concomitant TGF-beta1 down-regulation.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19578820",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are opioid dependence and methadone maintenance treatment (MMT) documented in the medical record?",
+    "answerable": true,
+    "expected_sources": [
+      "19578820.txt"
+    ],
+    "reference_answer": "Among patients receiving MMT and medical care at different sites, documentation of opioid dependence and MMT in the medical record occurs for the majority, but is missing in a substantial number of patients. Most of these patients are prescribed medications that potentially interact with methadone. This study highlights opportunities for improved coordination between medical care and MMT.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19640728",
+    "dataset": "pubmedqa-pqal",
+    "query": "Surgical treatment of prosthetic valve endocarditis in patients with double prostheses: is single-valve replacement safe?",
+    "answerable": true,
+    "expected_sources": [
+      "19640728.txt"
+    ],
+    "reference_answer": "TEE allowed a diagnosis of site involvement that did correlate with the anatomic diagnosis obtained during the operation. This fact contributed to the management of patients and was of great help in guiding the surgical intervention. Echo-oriented single-valve replacement may be a safe strategy for patients with PVE and double prostheses.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19757704",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is Chaalia/Pan Masala harmful for health?",
+    "answerable": true,
+    "expected_sources": [
+      "19757704.txt"
+    ],
+    "reference_answer": "The frequency of habits of Chaalia and Pan Masala chewing, by school children in lower socio-economic areas is extremely high. The probable reasons for this high frequency are taste, the widespread use of these substances by family members and friends, low cost and easy availability.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19854401",
+    "dataset": "pubmedqa-pqal",
+    "query": "Attaining negative margins in breast-conservation operations: is there a consensus among breast surgeons?",
+    "answerable": true,
+    "expected_sources": [
+      "19854401.txt"
+    ],
+    "reference_answer": "Results of this survey highlight the wide variety of practice patterns in the US for handling surgical margins in breast-conservation treatment. This issue remains controversial, with no prevailing standard of care. Consequently, additional study is needed in the modern era of multimodality treatment to examine the minimal amount of surgical treatment necessary, in conjunction with chemotherapy and radiation, to attain adequate local control rates in breast-conservation treatment.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-19913785",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is it necessary to insert a nasobiliary drainage tube routinely after endoscopic clearance of the common bile duct in patients with choledocholithiasis-induced cholangitis?",
+    "answerable": true,
+    "expected_sources": [
+      "19913785.txt"
+    ],
+    "reference_answer": "A routinely inserted ENBD tube did not improve the clinical course, despite patients having to endure increased procedure time and discomfort, and the insertion would therefore be unnecessary.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20338971",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does peritoneal dialysis affect halitosis in patients with end-stage renal disease?",
+    "answerable": true,
+    "expected_sources": [
+      "20338971.txt"
+    ],
+    "reference_answer": "High BUN levels and low salivary flow rates were found to be associated with halitosis. PD may play an important role in decreasing the level of halitosis in ESRD patients.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-20488985",
+    "dataset": "pubmedqa-pqal",
+    "query": "The English antibiotic awareness campaigns: did they change the public's knowledge of and attitudes to antibiotic use?",
+    "answerable": true,
+    "expected_sources": [
+      "20488985.txt"
+    ],
+    "reference_answer": "There is little evidence that the 2008 public antibiotic campaigns were effective. The use and visibility of future campaign materials needs auditing. A carefully planned approach that targets the public in GP waiting rooms and through clinicians in consultations may be a more effective way of improving prudent antibiotic use.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20577124",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is leptin involved in phagocytic NADPH oxidase overactivity in obesity?",
+    "answerable": true,
+    "expected_sources": [
+      "20577124.txt"
+    ],
+    "reference_answer": "These findings show that phagocytic NADPH oxidase activity is increased in obesity and is related to preclinical atherosclerosis in this condition. We also suggest that hyperleptinemia may contribute to phagocytic NADPH oxidase overactivity in obesity.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20602784",
+    "dataset": "pubmedqa-pqal",
+    "query": "Identification of racial disparities in breast cancer mortality: does scale matter?",
+    "answerable": true,
+    "expected_sources": [
+      "20602784.txt"
+    ],
+    "reference_answer": "This study investigates both relative and absolute racial disparities in breast cancer mortality between White non-Hispanic and African-American/Hispanic women at the census tract, zip code and county levels. Analysis at the census tract level generally led to a larger proportion of geographical units experiencing significantly higher mortality rates for minority groups, although results varied depending on the use of the relative versus absolute statistics. Additional research is needed before general conclusions can be formulated regarding the choice of optimal geographic regions for the detection of racial disparities.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20736672",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does perspective-taking increase patient satisfaction in medical encounters?",
+    "answerable": true,
+    "expected_sources": [
+      "20736672.txt"
+    ],
+    "reference_answer": "Perspective-taking increased patient satisfaction in all three studies, across medical schools, clinical disciplines, and racially diverse students and SPs. Perspective-taking as a means for improving patient satisfaction deserves further exploration in clinical training and practice.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20813740",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does β-catenin have a role in pathogenesis of sebaceous cell carcinoma of the eyelid?",
+    "answerable": true,
+    "expected_sources": [
+      "20813740.txt"
+    ],
+    "reference_answer": "Cytoplasmic overexpression of β-catenin was observed in the majority of the cases of SbCC of eyelid, and this correlated significantly with tumour size. The authors therefore hypothesise that β-catenin overexpression in SbCC of eyelid may be a result of Wnt/β-catenin pathway dysregulation. However, its role both in the development of sebaceous cell carcinoma of the eyelid as well as its prognosis needs to be explored further.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-20971618",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are lifetime prevalence of impetigo, molluscum and herpes infection really increased in children having atopic dermatitis?",
+    "answerable": true,
+    "expected_sources": [
+      "20971618.txt"
+    ],
+    "reference_answer": "The lifetime prevalence of IC was indeed higher in young children with a history of AD.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-21080127",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can implant retention be recommended for treatment of infected TKA?",
+    "answerable": true,
+    "expected_sources": [
+      "21080127.txt"
+    ],
+    "reference_answer": "Although initial infection control rate was substantially lower in the retention group than the removal group, final results were comparable at latest followup. We believe retention treatment can be selectively considered for non-S. aureus infection, and when applied in selected patients, polyethylene exchange should be performed.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-21420186",
+    "dataset": "pubmedqa-pqal",
+    "query": "Could ADMA levels in young adults born preterm predict an early endothelial dysfunction?",
+    "answerable": true,
+    "expected_sources": [
+      "21420186.txt"
+    ],
+    "reference_answer": "Our findings reveal a significant decrease in ADMA levels of ex-ELBW subjects compared to C, underlining a probable correlation with preterm birth and low birth weight. Taken together, these results may underlie the onset of early circulatory dysfunction predictive of increased cardiovascular risk.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-21801416",
+    "dataset": "pubmedqa-pqal",
+    "query": "The effect of an intracerebroventricular injection of metformin or AICAR on the plasma concentrations of melatonin in the ewe: potential involvement of AMPK?",
+    "answerable": true,
+    "expected_sources": [
+      "21801416.txt"
+    ],
+    "reference_answer": "Taken together, these results suggest a potential role for AMPK on the secretion of melatonin probably acting trough the paraventricular nucleus and/or directly in the pineal gland. We conclude that AMPK may act as a metabolic cue to modulate the rhythm of melatonin secretion.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-21864397",
+    "dataset": "pubmedqa-pqal",
+    "query": "Factors determining the survival of nasopharyngeal carcinoma with lung metastasis alone: does combined modality treatment benefit?",
+    "answerable": true,
+    "expected_sources": [
+      "21864397.txt"
+    ],
+    "reference_answer": "Age ≤ 45 years, DFI>1 year, and the combined therapy were good prognostic factors for NPC patients with lung metastasis(es) alone. The combination of local therapy and the basic chemotherapy should be considered for these patients with DFI>1 year.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-21951591",
+    "dataset": "pubmedqa-pqal",
+    "query": "Motor performance in chronic low back pain: is there an influence of pain-related cognitions?",
+    "answerable": true,
+    "expected_sources": [
+      "21951591.txt"
+    ],
+    "reference_answer": "It can be concluded that CLBP patients in general have worse motor task performance compared to healthy subjects and that provoking pain-related cognitions further worsened performance.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-21979183",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does intra-abdominal desmoid disease affect patients with an ileal pouch differently than those with an ileorectal anastomosis?",
+    "answerable": true,
+    "expected_sources": [
+      "21979183.txt"
+    ],
+    "reference_answer": "The morbidity associated with desmoid tumors has not been shown to differ, whether they arise after restorative proctocolectomy or ileorectal anastomosis.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22012962",
+    "dataset": "pubmedqa-pqal",
+    "query": "Marital status, living arrangement and mortality: does the association vary by gender?",
+    "answerable": true,
+    "expected_sources": [
+      "22012962.txt"
+    ],
+    "reference_answer": "Evaluation of living arrangements is crucial for identifying and explaining gender differences in mortality risks by marital status. The impact of living alone and living with a partner seems to be different in men and women.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22205377",
+    "dataset": "pubmedqa-pqal",
+    "query": "Some aspects of social exclusion: do they influence suicide mortality?",
+    "answerable": true,
+    "expected_sources": [
+      "22205377.txt"
+    ],
+    "reference_answer": "Both 'economic/employment' and 'social/welfare' dimensions of social exclusion significantly influence suicide mortality among males. The influence of 'economic/employment' and 'social/welfare' dimensions of social exclusion on female suicide mortality is controversial. Social exclusion might be considered as a risk factor for suicide mortality in Europe.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-22233470",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does the distribution of health care benefits in Kenya meet the principles of universal coverage?",
+    "answerable": true,
+    "expected_sources": [
+      "22233470.txt"
+    ],
+    "reference_answer": "The principles of universal coverage require that all should benefit from health care according to need. The Kenyan health sector is clearly inequitable and benefits are not distributed on the basis of need. Deliberate efforts should be directed to restructuring the Kenyan health system to address access barriers and ensure that all Kenyans benefit from health care when they need it.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22302658",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does limb-salvage surgery offer patients better quality of life and functional capacity than amputation?",
+    "answerable": true,
+    "expected_sources": [
+      "22302658.txt"
+    ],
+    "reference_answer": "These data suggest that limb-salvage surgery offers better gait efficiency and return to normal living compared with above-knee amputation, but does not improve the patient's perception of quality of life.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22365295",
+    "dataset": "pubmedqa-pqal",
+    "query": "Totally implantable venous access device placement by interventional radiologists: are prophylactic antibiotics necessary?",
+    "answerable": true,
+    "expected_sources": [
+      "22365295.txt"
+    ],
+    "reference_answer": "The rate of early infection without antibiotic prophylaxis before TIVAD placement in the interventional radiology suite is<1%. Based on these data, use of prophylactic antibiotics for TIVAD placement is not recommended.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22440363",
+    "dataset": "pubmedqa-pqal",
+    "query": "Mitral replacement or repair for functional mitral regurgitation in dilated and ischemic cardiomyopathy: is it really the same?",
+    "answerable": true,
+    "expected_sources": [
+      "22440363.txt"
+    ],
+    "reference_answer": "In patients with advanced dilated and ischemic cardiomyopathy and severe functional MR, MV replacement is associated with higher in-hospital and late mortality compared with MV repair. Therefore, mitral repair should be preferred whenever possible in this clinical setting.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-22534881",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does the radiographic transition zone correlate with the level of aganglionosis on the specimen in Hirschsprung's disease?",
+    "answerable": true,
+    "expected_sources": [
+      "22534881.txt"
+    ],
+    "reference_answer": "Correlation between level of radiographic transition zone on contrast enema and length of aganglionosis remains low. Systematic preoperative biopsy by coelioscopy or ombilical incision is mandatory.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22537902",
+    "dataset": "pubmedqa-pqal",
+    "query": "Colorectal cancer with synchronous liver metastases: does global management at the same centre improve results?",
+    "answerable": true,
+    "expected_sources": [
+      "22537902.txt"
+    ],
+    "reference_answer": "GM of CRC and SLM was associated with fewer procedures but did not influence overall survival. SM was associated with a longer delay and increased use of chemotherapy between procedures, suggesting that more rigorous selection of SM patients for surgery may explain the higher disease-free survival after SLM resection.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22540518",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is micro-computed tomography reliable to determine the microstructure of the maxillary alveolar bone?",
+    "answerable": true,
+    "expected_sources": [
+      "22540518.txt"
+    ],
+    "reference_answer": "BV/TV assessed by micro-CT correlates with the percentage of bone assessed by conventional stereologic-based histomorphometry. Micro-CT is a reliable technique to determine the bone density and the microstructure of the maxillary alveolar bone at the site of dental implant insertion.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22564465",
+    "dataset": "pubmedqa-pqal",
+    "query": "Mammographic screening in Sami speaking municipalities and a control group. Are early outcome measures influenced by ethnicity?",
+    "answerable": true,
+    "expected_sources": [
+      "22564465.txt"
+    ],
+    "reference_answer": "Despite a lower risk of breast cancer, the Sami attended the NBCSP more frequently than the control group. The recall and cancer detection rate was lower among the Sami compared with the non-Sami group.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-22768311",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is human cytomegalovirus infection associated with hypertension?",
+    "answerable": true,
+    "expected_sources": [
+      "22768311.txt"
+    ],
+    "reference_answer": "In this nationally representative population-based survey, HCMV seropositivity is associated with hypertension in women in the NHANES population. This association is largely explained by the association of hypertension with age and the increase in past exposure to HCMV with age.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-22970993",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does sex affect the outcome of laparoscopic cholecystectomy?",
+    "answerable": true,
+    "expected_sources": [
+      "22970993.txt"
+    ],
+    "reference_answer": "Laparoscopic cholecystectomy is often challenging in men on account of more adhesions and inflammation. This leads to higher conversion rates and more postoperative complications. Optimized planning and a more experienced operating surgeon may help overcome these problems.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23002947",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does feeding tube insertion and its timing improve survival?",
+    "answerable": true,
+    "expected_sources": [
+      "23002947.txt"
+    ],
+    "reference_answer": "Neither insertion of PEG tubes nor timing of insertion affect survival.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23337545",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is acute fibrinous and organizing pneumonia the expression of immune dysregulation?",
+    "answerable": true,
+    "expected_sources": [
+      "23337545.txt"
+    ],
+    "reference_answer": "Aplastic anemia is associated with a variety of autoimmune syndromes. The sequence of events in our patient suggests that the hepatic failure, AFOP, and the VSAA may all have been part of an autoimmune syndrome. AFOP could be the result of immune dysregulation in this pediatric case with favorable outcome after immunosuppressive therapy and hematopoietic stem cell transplantation.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23517744",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is solitary kidney really more resistant to ischemia?",
+    "answerable": true,
+    "expected_sources": [
+      "23517744.txt"
+    ],
+    "reference_answer": "Solitary kidney in a canine model is more resistant to ischemia than paired kidneys based on radiological, pathological and genetic evidence.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23761381",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is calibration the cause of variation in liquid chromatography tandem mass spectrometry testosterone measurement?",
+    "answerable": true,
+    "expected_sources": [
+      "23761381.txt"
+    ],
+    "reference_answer": "The variation in results obtained could not be attributed to variations in calibrators. The differences in methodologies between laboratories must be the reason for this variation.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-23848044",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does oxybutynin hydrochloride cause arrhythmia in children with bladder dysfunction?",
+    "answerable": true,
+    "expected_sources": [
+      "23848044.txt"
+    ],
+    "reference_answer": "For this reason, children using such drugs should be closely monitored for cardiac arrhythmia.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23870157",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are intraoperative precursor events associated with postoperative major adverse events?",
+    "answerable": true,
+    "expected_sources": [
+      "23870157.txt"
+    ],
+    "reference_answer": "Patients undergoing cardiac surgery who are exposed to intraoperative precursor events were more likely to experience a postoperative MACE. Quality improvement techniques aimed at mitigating the consequences of precursor events might improve the surgical outcomes for cardiac surgical patients.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-23999452",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does hypoglycaemia increase the risk of cardiovascular events?",
+    "answerable": true,
+    "expected_sources": [
+      "23999452.txt"
+    ],
+    "reference_answer": "Severe hypoglycaemia is associated with an increased risk for CV outcomes in people at high CV risk and dysglycaemia. Although allocation to insulin glargine vs. standard care was associated with an increased risk of severe and non-severe hypoglycaemia, the relative risk of CV outcomes with hypoglycaemia was lower with insulin glargine-based glucose-lowering therapy than with the standard glycaemic control. Trial Registration (ORIGIN ClinicalTrials.gov number NCT00069784).",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24013712",
+    "dataset": "pubmedqa-pqal",
+    "query": "Preoperative platelet count in esophageal squamous cell carcinoma: is it a prognostic factor?",
+    "answerable": true,
+    "expected_sources": [
+      "24013712.txt"
+    ],
+    "reference_answer": "Preoperative platelet count is a predictive factor for long-term survival in ESCC, especially in nodal-positive patients. We conclude that 205 (×10(9)/L) may be the optimum cutoff point for platelet count in predicting survival in ESCC patients.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24073931",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is the covering of the resection margin after distal pancreatectomy advantageous?",
+    "answerable": true,
+    "expected_sources": [
+      "24073931.txt"
+    ],
+    "reference_answer": "The results show no significant difference in the fistula rate after covering of the resection margin after distal pancreatectomy, which contributes to the picture of an unsolved problem.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24235894",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is there a first night effect on sleep bruxism?",
+    "answerable": true,
+    "expected_sources": [
+      "24235894.txt"
+    ],
+    "reference_answer": "The results showed no overall first night effect on severity of RMMA frequency in young and healthy patients with SB. In clinical practice, one-night sleep recording may be sufficient for moderate-high frequency SB patients. However, low RMMA frequency in the first night could be confirmed by a second night based on the patient's medical and dental history.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24237112",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do provider service networks result in lower expenditures compared with HMOs or primary care case management in Florida's Medicaid program?",
+    "answerable": true,
+    "expected_sources": [
+      "24237112.txt"
+    ],
+    "reference_answer": "The Medicaid Demonstration in Florida appears to result in lower PMPM expenditures. Demonstration PSNs generated slightly greater reductions in expenditures compared to Demonstration HMOs. PSNs appear to be a promising model for delivering care to Medicaid enrollees.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-24298614",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is the 7th TNM edition suitable for biological predictor in early gastric cancer?",
+    "answerable": true,
+    "expected_sources": [
+      "24298614.txt"
+    ],
+    "reference_answer": "Upstaging in EGC based on the revised TNM staging reflects more aggressive biological behavior of cancer. The new TNM staging system may be informative in prediction of biological behavior of EGC as well as prognosis and survival.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24374414",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does health information exchange reduce redundant imaging?",
+    "answerable": true,
+    "expected_sources": [
+      "24374414.txt"
+    ],
+    "reference_answer": "HIE was associated with reduced repeat imaging in EDs. This study is among the first to find empirical support for this anticipated benefit of HIE.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24630333",
+    "dataset": "pubmedqa-pqal",
+    "query": "Comparing femoral version after intramedullary nailing performed by trauma-trained and non-trauma trained surgeons: is there a difference?",
+    "answerable": true,
+    "expected_sources": [
+      "24630333.txt"
+    ],
+    "reference_answer": "Post-operative version or percentage of DFV>15° did not significantly differ following IMN of diaphyseal femur fractures between surgeons with and without trauma fellowship training. However, prospective data that removes the inherent bias that the more complex cases are left for the traumatologists are required before a definitive comparison is made.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24695920",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does anterior laxity of the uninjured knee influence clinical outcomes of ACL reconstruction?",
+    "answerable": true,
+    "expected_sources": [
+      "24695920.txt"
+    ],
+    "reference_answer": "Greater anterior laxity of the uninjured knee was associated with poorer stability and functional outcomes after ACL reconstruction. Excessive anterior laxity of the uninjured knee thus appears to represent a risk factor for inferior outcomes.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24698298",
+    "dataset": "pubmedqa-pqal",
+    "query": "MR arthrography of the shoulder: do we need local anesthesia?",
+    "answerable": true,
+    "expected_sources": [
+      "24698298.txt"
+    ],
+    "reference_answer": "Local anesthesia is not required to lower a patient's pain intensity when applying intra-articular contrast media for MR arthrography of the shoulder. This could result in reduced costs and a reduced risk of adverse reactions, without an impact on patient comfort.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24748473",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are there risk factors that increase the rate of staple line leakage in patients undergoing primary sleeve gastrectomy for morbid obesity?",
+    "answerable": true,
+    "expected_sources": [
+      "24748473.txt"
+    ],
+    "reference_answer": "The results of the current study demonstrated that there are factors that increase the risk of a leakage which would enable surgeons to define risk groups, to more carefully select patients, and to offer a closer follow-up during the postoperative course with early recognition and adequate treatment. All future efforts should be focused on a further reduction of serious complications to make the LSG a widely accepted and safer procedure.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-24783217",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can ki-67 play a role in prediction of breast cancer patients' response to neoadjuvant chemotherapy?",
+    "answerable": true,
+    "expected_sources": [
+      "24783217.txt"
+    ],
+    "reference_answer": "Our data shows that the Ki-67 value predicts the response to neoadjuvant chemotherapy as a function of the molecular subtype, reflecting the daily routine concerning Ki-67 and its impressing potential and limitation as a predictive marker for neoadjuvant chemotherapy response.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24793469",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is there any relation between cervical cord plaques and discopathy in patients with multiple sclerosis?",
+    "answerable": true,
+    "expected_sources": [
+      "24793469.txt"
+    ],
+    "reference_answer": "The study data suggests a possible correlation between cervical discopathy and cervical MS plaque.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24947183",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does delaying surgery in immature adolescent idiopathic scoliosis patients with progressive curve, lead to addition of fusion levels?",
+    "answerable": true,
+    "expected_sources": [
+      "24947183.txt"
+    ],
+    "reference_answer": "Delay of surgery in immature AIS patients whose Cobb's angle exceed 40° initially and showing subsequent progression of the curve, of more than 10° can lead to alterations in the curve pattern and the need for increase in fusion levels.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-24977765",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are pediatric concussion patients compliant with discharge instructions?",
+    "answerable": true,
+    "expected_sources": [
+      "24977765.txt"
+    ],
+    "reference_answer": "Pediatric patients discharged from the ED are mostly compliant with concussion instructions. However, a significant number of patients RTP on the day of injury, while experiencing symptoms or without medical clearance.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25007420",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are there mental health differences between francophone and non-francophone populations in manitoba?",
+    "answerable": true,
+    "expected_sources": [
+      "25007420.txt"
+    ],
+    "reference_answer": "The discrepancy in how Francophones view their mental health and their rates of diagnosed mental disorders may be related to health seeking behaviours in the Francophone population. Community and government agencies should try to improve the mental health of this population through mental health promotion and by addressing language and cultural barriers to health services.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25034219",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does maternal obesity have an influence on feeding behavior of obese children?",
+    "answerable": true,
+    "expected_sources": [
+      "25034219.txt"
+    ],
+    "reference_answer": "Mothers' BMI highly correlate with children's BMI-z-scores. The degree of child's obesity increases mothers' concern and food restriction behavior. While mothers of obese children have a high prevalence of obesity, maternal obesity was found to have no significant influence on feeding behavior of obese school children.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25155638",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can routine offering of influenza vaccination in office-based settings reduce racial and ethnic disparities in adult influenza vaccination?",
+    "answerable": true,
+    "expected_sources": [
+      "25155638.txt"
+    ],
+    "reference_answer": "Improved office-based practices regarding influenza vaccination could significantly impact Healthy People 2020 goals by increasing influenza vaccine uptake and reducing corresponding racial and ethnic disparities.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-25487603",
+    "dataset": "pubmedqa-pqal",
+    "query": "Analysis of the epidemiological pattern of Shigellosis in Barcelona between 1988 and 2012: Is it an emerging sexually transmitted infection?",
+    "answerable": true,
+    "expected_sources": [
+      "25487603.txt"
+    ],
+    "reference_answer": "An increased trend was detected in men who had no history of food poisoning or travel to endemic areas. This increase points to a change in the pattern of shigellosis, becoming predominantly male and its main mechanism probably by sexual transmission.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-25501465",
+    "dataset": "pubmedqa-pqal",
+    "query": "Evaluation of pediatric VCUG at an academic children's hospital: is the radiographic scout image necessary?",
+    "answerable": true,
+    "expected_sources": [
+      "25501465.txt"
+    ],
+    "reference_answer": "Although the estimated effective dose is low for VCUG radiographic scout images, this step did not augment VCUG interpretation or contribute management-changing information. This step should be omitted or substituted to further reduce dose in pediatric VCUG.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25675614",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can gingival crevicular blood be relied upon for assessment of blood glucose level?",
+    "answerable": true,
+    "expected_sources": [
+      "25675614.txt"
+    ],
+    "reference_answer": "The data from this study has shown that GCB collected during diagnostic periodontal examination can be an excellent source of blood for glucometric analysis.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25735444",
+    "dataset": "pubmedqa-pqal",
+    "query": "Rectal cancer threatening or affecting the prostatic plane: is partial prostatectomy oncologically adequate?",
+    "answerable": true,
+    "expected_sources": [
+      "25735444.txt"
+    ],
+    "reference_answer": "Preoperative chemoradiation is mandatory in male patients with a threatened or affected anterior circumferential margin on preoperative MRI. In patients with preoperative prostatic infiltration, prostatic resection is necessary. In this group of patients partial prostatectomy seems to be oncologically safe.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25810292",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is minimally invasive mitral valve repair with artificial chords reproducible and applicable in routine surgery?",
+    "answerable": true,
+    "expected_sources": [
+      "25810292.txt"
+    ],
+    "reference_answer": "Minimally invasive mitral valve repair using neochords provided a high rate of repair, reproducible results in a routine cardiac surgery setting and stable repair during follow-up. This has become our preferred technique for mitral valve surgery.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25885219",
+    "dataset": "pubmedqa-pqal",
+    "query": "Maternal creatine homeostasis is altered during gestation in the spiny mouse: is this a metabolic adaptation to pregnancy?",
+    "answerable": true,
+    "expected_sources": [
+      "25885219.txt"
+    ],
+    "reference_answer": "Change of maternal creatine status (increased creatine synthesis and reduced creatine excretion) may be a necessary adjustment of maternal physiology to pregnancy to meet the metabolic demands of maternal tissues, the placenta and developing fetus.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-25940336",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does Residency Selection Criteria Predict Performance in Orthopaedic Surgery Residency?",
+    "answerable": true,
+    "expected_sources": [
+      "25940336.txt"
+    ],
+    "reference_answer": "We found that USMLE Step 2, number of honors in medical school clerkships, and AOA membership demonstrated the strongest correlations with resident performance. Our goal in analyzing these data was to provide residency programs at large a sense of which criteria may be \"high yield\" in ranking applicants by analyzing data from within our own pool of residents. Similar studies across a broader scope of programs are warranted to confirm applicability of our findings. The continually emerging complexities of the field of orthopaedic surgery lend increasing importance to future work on the appropriate selection and training of orthopaedic residents.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-25957366",
+    "dataset": "pubmedqa-pqal",
+    "query": "Prompting Primary Care Providers about Increased Patient Risk As a Result of Family History: Does It Work?",
+    "answerable": true,
+    "expected_sources": [
+      "25957366.txt"
+    ],
+    "reference_answer": "No change occurred upon instituting simple, at-the-visit family history prompts geared to improve PCPs' ability to identify patients at high risk for 6 common conditions. The results are both surprising and disappointing. Further studies should examine physicians' perception of the utility of prompts for family history risk.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-25985014",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is ganglionated plexi ablation during Maze IV procedure beneficial for postoperative long-term stable sinus rhythm?",
+    "answerable": true,
+    "expected_sources": [
+      "25985014.txt"
+    ],
+    "reference_answer": "GP ablation did not prove to be beneficial for postoperative stable NSR. A complete left atrial lesion set and biatrial ablation are advisable for improving rhythm outcomes. Randomized controlled trials are necessary to confirm our findings.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26063028",
+    "dataset": "pubmedqa-pqal",
+    "query": "Esophagogastric devascularization without splenectomy in portal hypertension: safe and effective?",
+    "answerable": true,
+    "expected_sources": [
+      "26063028.txt"
+    ],
+    "reference_answer": "EDWS is a safe and effective treatment for esophagogastric varices secondary to portal hypertension in selected patients. Patients treated with EDWS had a lower complication rate of portal venous system thrombosis compared with those treated with conventional MED.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26079501",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does base deficit predict mortality in patients with severe traumatic brain injury?",
+    "answerable": true,
+    "expected_sources": [
+      "26079501.txt"
+    ],
+    "reference_answer": "Although BD is correlated with GCS at presentation and RTS, it is not a reliable prognostic marker for outcome and mortality in patients with isolated TBI.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26126304",
+    "dataset": "pubmedqa-pqal",
+    "query": "Estradiol and Antagonist Pretreatment Prior to Microdose Leuprolide in in Vitro Fertilization. Does It Improve IVF Outcomes in Poor Responders as Compared to Oral Contraceptive Pill?",
+    "answerable": true,
+    "expected_sources": [
+      "26126304.txt"
+    ],
+    "reference_answer": "E2+antag pretreatment does not appear to improve IVF outcomes in ML protocol when compared to the standard OCP in poor responders. Randomized trials with adequate power to study the optimal method of steroid pretreatments appear justified.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26215326",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does the clinical presentation of a prior preterm birth predict risk in a subsequent pregnancy?",
+    "answerable": true,
+    "expected_sources": [
+      "26215326.txt"
+    ],
+    "reference_answer": "Patients with a history of ACD are at an increased risk of having recurrent preterm birth and cervical shortening in a subsequent pregnancy compared with women with prior preterm birth associated PPROM or PTL.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26298839",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is Acupuncture Efficacious for Treating Phonotraumatic Vocal Pathologies?",
+    "answerable": true,
+    "expected_sources": [
+      "26298839.txt"
+    ],
+    "reference_answer": "The findings showed that acupuncture of voice-related acupoints could bring about improvement in vocal function and healing of vocal fold lesions.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-26418441",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can we ease the financial burden of colonoscopy?",
+    "answerable": true,
+    "expected_sources": [
+      "26418441.txt"
+    ],
+    "reference_answer": "Endoscopists within a tertiary care setting can accurately predict diminutive polyp histology and confer an appropriate surveillance interval with an associated financial benefit to the healthcare system. However, limitations to its application in the community setting exist, which may improve with further training and high-definition colonoscopes.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-26418796",
+    "dataset": "pubmedqa-pqal",
+    "query": "Do Wound Cultures Give Information About the Microbiology of Blood Cultures in Severe Burn Patients?",
+    "answerable": true,
+    "expected_sources": [
+      "26418796.txt"
+    ],
+    "reference_answer": "When there is clinical suspicion of sepsis, appropriate empirical systemic antibiotic therapy should be broad spectrum and should rely on the susceptibility of the organisms from recent cultures of the burn wound surface, until the blood cultures results are completed.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-26419377",
+    "dataset": "pubmedqa-pqal",
+    "query": "Are pelvic anatomical structures in danger during arthroscopic acetabular labral repair?",
+    "answerable": true,
+    "expected_sources": [
+      "26419377.txt"
+    ],
+    "reference_answer": "It is anatomically possible that some pelvic structures sustain iatrogenic injury during acetabular drilling for anchor placement. Being aware of mean pelvic vault is important in which drilling after excessive pincer rim trimming could easily decrease the depth of acetabular bone without a standard. Careful drilling by using stopped drill bit is crucial to prevent iatrogenic injury.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-27040842",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does septoplasty change the dimensions of compensatory hypertrophy of the middle turbinate?",
+    "answerable": true,
+    "expected_sources": [
+      "27040842.txt"
+    ],
+    "reference_answer": "The present study findings suggest that compensatory hypertrophy of the middle turbinate is not affected by septoplasty, even after one year.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27217036",
+    "dataset": "pubmedqa-pqal",
+    "query": "Neoadjuvant Imatinib in Locally Advanced Gastrointestinal stromal Tumours, Will Kit Mutation Analysis Be a Pathfinder?",
+    "answerable": true,
+    "expected_sources": [
+      "27217036.txt"
+    ],
+    "reference_answer": "Upfront evaluation of kit mutation status may help us in delineating separate treatment strategies for potentially biologically different tumours and assessing the correct timing of surgery for this subset of GIST.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27581329",
+    "dataset": "pubmedqa-pqal",
+    "query": "Estimation of basal metabolic rate in Chinese: are the current prediction equations applicable?",
+    "answerable": true,
+    "expected_sources": [
+      "27581329.txt"
+    ],
+    "reference_answer": "To date, the newly developed Singapore equation is the most accurate BMR prediction equation in Chinese and is applicable for use in a large BMI range including those overweight and obese.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27643961",
+    "dataset": "pubmedqa-pqal",
+    "query": "Major depression and alcohol use disorder in adolescence: Does comorbidity lead to poorer outcomes of depression?",
+    "answerable": true,
+    "expected_sources": [
+      "27643961.txt"
+    ],
+    "reference_answer": "The results of these analyses suggest that marginally higher rates of depression to age 35 amongst the comorbid MD/AUD group were explained by increased exposure to adverse childhood circumstances amongst members of the comorbid group. Adolescent MD/AUD comorbidity is likely to be a risk marker, rather than a causal factor in subsequent MD.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27690714",
+    "dataset": "pubmedqa-pqal",
+    "query": "Can EMS Providers Provide Appropriate Tidal Volumes in a Simulated Adult-sized Patient with a Pediatric-sized Bag-Valve-Mask?",
+    "answerable": true,
+    "expected_sources": [
+      "27690714.txt"
+    ],
+    "reference_answer": "The study suggests that ventilating an adult patient is possible with a smaller, pediatric-sized BVM. The tidal volumes recorded with the pediatric BVM were more consistent with lung-protective ventilation volumes.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27858166",
+    "dataset": "pubmedqa-pqal",
+    "query": "Traumatic aortic injury: does the anatomy of the aortic arch influence aortic trauma severity?",
+    "answerable": true,
+    "expected_sources": [
+      "27858166.txt"
+    ],
+    "reference_answer": "The severity of TAI is influenced by the sharpness of the aortic arch. There is an inverse relationship between the severity of aortic injury and the aortic arch index.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-27989969",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does the Simultaneous Use of a Neuroendoscope Influence the Incidence of Ventriculoperitoneal Shunt Infection?",
+    "answerable": true,
+    "expected_sources": [
+      "27989969.txt"
+    ],
+    "reference_answer": "In the present study, the use of an endoscope during VPS procedures did not increase the risk of surgical infection.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-7664228",
+    "dataset": "pubmedqa-pqal",
+    "query": "Discharging patients earlier from Winnipeg hospitals: does it adversely affect quality of care?",
+    "answerable": true,
+    "expected_sources": [
+      "7664228.txt"
+    ],
+    "reference_answer": "Improving hospital efficiency by shortening length of stay does not appear to result in increased rates of readmission or numbers of physician visits within 30 days after discharge from hospital. Research is needed to identify optimal lengths of stay and expected readmission rates.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-7860319",
+    "dataset": "pubmedqa-pqal",
+    "query": "Measuring hospital mortality rates: are 30-day data enough?",
+    "answerable": true,
+    "expected_sources": [
+      "7860319.txt"
+    ],
+    "reference_answer": "Using data on cumulative hospital mortality from 180 days postadmission does not yield a different perspective from using data from 30 days postadmission for the conditions we studied.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-8245806",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does family practice at residency teaching sites reflect community practice?",
+    "answerable": true,
+    "expected_sources": [
+      "8245806.txt"
+    ],
+    "reference_answer": "The residency training sites of the Northeastern Ohio Universities College of Medicine provide patient care opportunities similar to those found in a national survey of family and general practitioners.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-8910148",
+    "dataset": "pubmedqa-pqal",
+    "query": "Transesophageal echocardiographic assessment of left ventricular function in brain-dead patients: are marginally acceptable hearts suitable for transplantation?",
+    "answerable": true,
+    "expected_sources": [
+      "8910148.txt"
+    ],
+    "reference_answer": "TEE is useful to assess left ventricular function in potential brain-dead donors. An FAC less than 50% is present in 36% of potential heart donors. Because left ventricular dysfunction is often reversible shortly after transplantation, an FAC below 50% may not necessarily preclude the use of hearts for transplantation.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-9722752",
+    "dataset": "pubmedqa-pqal",
+    "query": "Does bone anchor fixation improve the outcome of percutaneous bladder neck suspension in female stress urinary incontinence?",
+    "answerable": true,
+    "expected_sources": [
+      "9722752.txt"
+    ],
+    "reference_answer": "The poor success rate in the study corresponds with the long-term results of conventional or modified needle suspension procedures and does not reinforce the optimistic results of bone anchoring published recently. Because of the poorer long-term results from percutaneous needle suspension than from other techniques of open retropubic bladder neck suspension, it remains questionable whether percutaneous needle suspension should be considered a first-line procedure for the treatment of female stress urinary incontinence.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-9745063",
+    "dataset": "pubmedqa-pqal",
+    "query": "Is laparoscopic sonography a reliable and sensitive procedure for staging colorectal cancer?",
+    "answerable": true,
+    "expected_sources": [
+      "9745063.txt"
+    ],
+    "reference_answer": "The results obtained in this study demonstrate that LUS is an accurate and highly sensitive procedure in staging colorectal cancer, providing a useful and reliable diagnostic tool complementary to laparoscopy.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-10411439",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Lloyd-Davies position with Trendelenburg--a disaster waiting to happen?",
+    "answerable": false,
+    "reference_answer": "The use of the modified lithotomy position during pelvic surgery is not associated with lower limb ischemia. Addition of Trendelenburg position, however, causes profound ischemia of the lower limbs, and this is followed during the recovery period by hyperperfusion that is confined to the muscle compartments, which may put patients at risk of developing lower limb compartment syndrome.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-11713724",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Cancer of the buccal mucosa: are margins and T-stage accurate predictors of local control?",
+    "answerable": false,
+    "reference_answer": "Local excision of T1 and T2 buccal mucosa cancers with pathologically negative margins had a high rate of local recurrence in our series. Low T-stage and negative margins are not adequate predictors of local control. Even early buccal tumors may benefit from adjuvant therapy to enhance local control.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-11833948",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does a delay in transfer to a rehabilitation unit for older people affect outcome after fracture of the proximal femur?",
+    "answerable": false,
+    "reference_answer": "Delay in transfer to a rehabilitation ward was associated with a disproportionate increase in total hospital length of stay for patients aged over 75 with fracture of the proximal femur.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-15052394",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Are higher rates of depression in women accounted for by differential symptom reporting?",
+    "answerable": false,
+    "reference_answer": "Men and women in this community sample reported similar patterns of depressive symptoms. No evidence that the presentation of depressive symptoms differs by gender was found.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-15065192",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Three-dimensional ultrasound-validated large-core needle biopsy: is it a reliable method for the histological assessment of breast lesions?",
+    "answerable": false,
+    "reference_answer": "3D ultrasound validation of the postfiring needle position is an efficient adjunct to ultrasound-guided LCNB. The advantages of 3D ultrasound validation are likely to include a reduction in the number of core samples needed to achieve a reliable histological diagnosis (and a possible reduction in the risk of tumor cell displacement), reduced procedure time and lower costs.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-15477551",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Chronic progressive cervical myelopathy with HTLV-I infection: Variant form of HAM/TSP?",
+    "answerable": false,
+    "reference_answer": "These four cases may belong to a variant form of HAM/TSP, predominantly involving the cervical cord levels.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-15539888",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is the atopy patch test with house dust mites specific for atopic dermatitis?",
+    "answerable": false,
+    "reference_answer": "These observations lead to conclude that the APT with HDM is positive also in non-AD subjects but it is probably more specific for AD.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-16465002",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Dose end-tidal carbon dioxide measurement correlate with arterial carbon dioxide in extremely low birth weight infants in the first week of life?",
+    "answerable": false,
+    "reference_answer": "There is good correlation and agreement between end-tidal CO(2) and arterial CO(2) in ELBW infants in the EtCO(2) range 30-50 mmHg. End-tidal CO(2) monitoring can be helpful in trending or for screening abnormal PaCO(2) values in ELBW infants in first week of life.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-16538201",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does use of hydrophilic guidewires significantly improve technical success rates of peripheral PTA?",
+    "answerable": false,
+    "reference_answer": "In summary, we report an overall improvement and high technical success rate for peripherial PTA. The use of hydrophilic guidewires made significant difference to the technical success rate of PTA, especially in occlusion and more complicated lesions.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-17062225",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Thoracic and thoracoabdominal aneurysm repair: is reimplantation of spinal cord arteries a waste of time?",
+    "answerable": false,
+    "reference_answer": "With monitoring of MEP and SSEP, sacrifice--without reimplantation--of as many as 15 intercostal and lumbar arteries during TAA/A repair is safe, resulting in acceptably low rates of immediate and delayed paraplegia. This experience suggests that routine surgical implantation of segmental vessels is not indicated, and that, with evolving understanding of spinal cord perfusion, endovascular repair of the entire thoracic aorta should ultimately be possible without spinal cord injury.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-17610439",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Do hospitals provide lower quality care on weekends?",
+    "answerable": false,
+    "reference_answer": "Weekend hospitalization leads to delayed provision of intensive procedures and elevated 1-year mortality for elderly AMI patients. The existence of measurable differences in treatments raises questions regarding the efficacy of a single input regulation (e.g., mandated nurse staffing ratios) in enhancing the quality of weekend care. My results suggest that targeted financial incentives might be a more cost-effective policy response than broad regulation aimed at improving quality.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-18179827",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does topical ropivacaine reduce the post-tonsillectomy morbidity in pediatric patients?",
+    "answerable": false,
+    "reference_answer": "Locally 1.0% ropivacaine administration significantly relieves the pain of pediatric tonsillectomy and, it is a safe and effective method. High concentrations of ropivaciane may produce clinically significant pain relief. It is more effective to reduce of post-operative analgesic requirement after first hour.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-18399830",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is robotically assisted laparoscopic radical prostatectomy less invasive than retropubic radical prostatectomy?",
+    "answerable": false,
+    "reference_answer": "This study showed for the first time that RALP induces lower tissue trauma than RRP.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-18403944",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Gluten tolerance in adult patients with celiac disease 20 years after diagnosis?",
+    "answerable": false,
+    "reference_answer": "Development of tolerance to gluten seems possible in some patients with CD. Further follow-up will show whether this tolerance is permanent or only a long-term return to latency. This feature may be associated with genetic characteristics, especially with HLA genotypes that differ from DQ2 or DQ8. More insight into the mechanisms of the development of gluten tolerance may help to distinguish those CD patients that might not require life-long GFD.",
+    "reference_decision": "maybe",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-19430778",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Can magnetic resonance imaging accurately predict concordant pain provocation during provocative disc injection?",
+    "answerable": false,
+    "reference_answer": "The proposed MR classification is useful to predict a disc with concordant pain. Disc protrusion with HIZ on MR imaging predicted positive discography in patients with discogenic low back pain.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-20073599",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Do liquid-based preparations of urinary cytology perform differently than classically prepared cases?",
+    "answerable": false,
+    "reference_answer": "Liquid-based preparations performed significantly better in urinary cytology challenges when evaluating malignant categories in the College of American Pathologists interlaboratory comparison program. The liquid-based preparation challenges also performed better for the exact reference interpretation of HGUCA, but no difference was observed for adenocarcinoma challenges. Cytotechnologists perform better than pathologists for all slide types, as well as those demonstrating HGUCA. These results suggest that liquid-based preparations facilitate a more accurate diagnosis than conventional preparations.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-20101129",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is prophylactic fixation a cost-effective method to prevent a future contralateral fragility hip fracture?",
+    "answerable": false,
+    "reference_answer": ": Prophylactic fixation with a cephalomedullary nail was not found to be cost-effective for the average older woman who sustained a hip fracture. However, it may be appropriate for select patient populations. The study supports the need for basic science and clinical trials investigating the effectiveness of prophylactic fixation for patient populations at higher lifetime risk for contralateral hip fracture.",
+    "reference_decision": "maybe",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-20297950",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Proof of concept study: does fenofibrate have a role in sleep apnoea syndrome?",
+    "answerable": false,
+    "reference_answer": "The consistent direction of change in sleep indices in this proof-of-concept study may support further investigation of fenofibrate in moderate to severe sleep apnoea syndrome.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-20306735",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Fulfilling human resources development goal in West Africa: can the training of ophthalmologist diplomates be improved?",
+    "answerable": false,
+    "reference_answer": "The ODT programme ensures ophthalmic manpower for secondary eye care level despite challenges. The stakeholders should look into problems facing the programme in order to improve it.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-20353735",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Treatment of vitamin D deficiency in CKD patients with ergocalciferol: are current K/DOQI treatment guidelines adequate?",
+    "answerable": false,
+    "reference_answer": "Current K/DOQI guidelines are inadequate for correcting VDDI or secondary hyperparathyroidism in CKD patients. Future studies should examine the effects of higher or more frequent dosing of ergocalciferol on these clinical endpoints.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-21346501",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Can students' scores on preclerkship clinical performance examinations predict that they will fail a senior clinical performance examination?",
+    "answerable": false,
+    "reference_answer": "Under the conditions of this study, preclerkship (year 2) CPEs strongly predicted medical students at risk for failing a senior CPE. This finding opens the opportunity for remediation of deficits prior to or during clerkships.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-21689015",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Can dogs prime autistic children for therapy?",
+    "answerable": false,
+    "reference_answer": "These findings are in accordance with previous experimental work and provide additional support for the assertion that dogs can prime autistic children for therapy. Ultimately, this study may contribute toward a change for full acceptance of canine-assisted therapy programs within the medical milieu. Additional studies using a similar research protocol on more autistic children will certainly help professionals to work on the most effective methods to individually serve this population through canine-assisted interventions.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-21850494",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Hepatorenal syndrome: are we missing some prognostic factors?",
+    "answerable": false,
+    "reference_answer": "We report for the first time ESLD etiology as a prognostic factor for survival. The renal function (expressed as serum creatinine) and urinary Na (<5 mEq/l) at the time of diagnosis were found to be associated with survival, suggesting that early treatment might increase survival.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-21904069",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Spleen-preserving distal pancreatectomy with resection of the splenic vessels. Should one rely on the short gastric arteries?",
+    "answerable": false,
+    "reference_answer": "Experimental, intra- and postoperative instrumental investigations did not show the short gastric arteries to be engaged in the blood supply to the spleen after a spleen-preserving distal pancreatectomy with resection of the splenic vessels. In all cases, the left gastroepiploic artery was the main collateral vessel.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-21952349",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Remote ischemic postconditioning: does it protect against ischemic damage in percutaneous coronary revascularization?",
+    "answerable": false,
+    "reference_answer": "This clinical trial evaluated the possible reduction in intervention-related myocardial damage that was attributable to remote postischemic conditioning.",
+    "reference_decision": "yes",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-22251324",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does performance in selection processes predict performance as a dental student?",
+    "answerable": false,
+    "reference_answer": "The study found important socio-demographic differences in pre-admission test scores, but those scores did not predict performance in the dental programme, whether measured in second year or in final year.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-22521460",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does route of delivery affect maternal and perinatal outcome in women with eclampsia?",
+    "answerable": false,
+    "reference_answer": "A policy of early cesarean delivery in eclampsia, carrying ≥34 weeks, is not associated with better outcomes.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-22758782",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Regional anesthesia as compared with general anesthesia for surgery in geriatric patients with hip fracture: does it decrease morbidity, mortality, and health care costs?",
+    "answerable": false,
+    "reference_answer": "There is no difference in postoperative morbidity, rates of rehospitalization, in-patient mortality or hospitalization costs in geriatric patients undergoing regional or general anesthesia for repair of hip fracture. Delay in surgery beyond 3 days and ICU admission both increase cost of hospitalization.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-22972546",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Do approved doctors and medical referees in the UK agree when assessing a seafarer's fitness?",
+    "answerable": false,
+    "reference_answer": "This study found that there was poor agreement between the AD's decision and the subsequent MR's decision regarding the fitness of those seafarers who decided to appeal against the AD's initial assessment. The reasons for this are considered.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23224030",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Do European people with type 1 diabetes consume a high atherogenic diet?",
+    "answerable": false,
+    "reference_answer": "European individuals with type 1 diabetes consume a high atherogenic diet as few patients met recommendations for dietary fibre and saturated fat. This study showed minor changes in dietary nutrients and energy intakes over a period of 7 years. Nutrition education needs particular focus on strategies to increase dietary fibre and reduce saturated fat to exploit their potential benefit.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23240452",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Can we predict urinary stone composition based on an analysis of microelement concentration in the hair and urine?",
+    "answerable": false,
+    "reference_answer": "The data obtained did not allow for the creation of a proper and practical algorithm to predict stone chemical composition based on hair and urine analysis.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23264436",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Follow-up of patients with new cardiovascular implantable electronic devices: are experts' recommendations implemented in routine clinical practice?",
+    "answerable": false,
+    "reference_answer": "Although most Medicare beneficiaries who received a new CIED between 2005 and 2009 did not have an initial in-person CIED follow-up visit within 2 to 12 weeks after device implantation, the rate of initial follow-up improved appreciably over time. This CIED follow-up visit was significantly more common in white patients than in patients of other races.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23347337",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is intensive chemotherapy safe for rural cancer patients?",
+    "answerable": false,
+    "reference_answer": "It appears safe to administer intensive chemotherapy regimens at standard doses to rural patients without increased morbidity or mortality. Support for general practitioners through phone or videoconferencing may reduce the safety concerns.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23414523",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does binge drinking during early pregnancy increase the risk of psychomotor deficits?",
+    "answerable": false,
+    "reference_answer": "In this study, we found no systematic association between isolated episodes of binge drinking during early pregnancy and child motor function at age 5.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-23568387",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is bicompartmental knee arthroplasty more favourable to knee muscle strength and physical performance compared to total knee arthroplasty?",
+    "answerable": false,
+    "reference_answer": "Although theoretically plausible, bicompartmental knee arthroplasty was not superior in knee muscle strength and physical performance at 1 year compared with total knee arthroplasty.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-23601294",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Pitfalls in urinary stone identification using CT attenuation values: are we getting the same information on different scanner models?",
+    "answerable": false,
+    "reference_answer": "According to our study, there is a great variability when different brands and models of scanners are compared directly. Furthermore, the CT scan analysis and HU evaluation appears to gather insufficient information in order to characterize and identify the composition of renal stones.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-24142776",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Steroids in aminoglycoside-containing ear drops: do they reduce cochlear toxicity?",
+    "answerable": false,
+    "reference_answer": "Our data suggest that hearing loss caused by GM otic drops may be reduced by the inclusion of BM and benzalkonium chloride. Our finding that BM alone was associated with hearing loss suggests that the benzalkonium chloride may be the protective agent in combination otic drops.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-24267613",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is the advanced age a contraindication to GERD laparoscopic surgery?",
+    "answerable": false,
+    "reference_answer": "Laparoscopic antireflux surgery is a safe and effective treatment for GERD even in elderly patients, warranting low morbidity and mortality rates and a significant improvement of symptoms comparable to younger patients.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-24652474",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Clinical identifiers for early-stage primary/idiopathic adhesive capsulitis: are we seeing the real picture?",
+    "answerable": false,
+    "reference_answer": "None of the clinical identifiers for early-stage adhesive capsulitis previously proposed by expert consensus have been validated in this study. Clinicians should be aware that commonly used clinical identifiers may not be applicable to this stage.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-25218577",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Preservation of the PCL when performing cruciate-retaining TKA: Is the tibial tuberosity a reliable predictor of the PCL footprint location?",
+    "answerable": false,
+    "reference_answer": "Current surgical techniques of tibial preparation may result in partial or total PCL damage. Tibial tuberosity is a useful anatomical landmark to locate the PCL footprint and to predict the probability of its detachment pre-, intra-, and postoperatively. This knowledge might be useful to predict and avoid instability, consecutive pain, and dissatisfaction after TKA related to PCL insufficiency.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-25280365",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Reporting and interpreting red blood cell morphology: is there discordance between clinical pathologists and clinicians?",
+    "answerable": false,
+    "reference_answer": "Important differences about the clinical relevance of certain RBC-M terms exist between clinicians and CPs. Inclusion of interpretive comments on CBC reports is the clearest way to ensure that RBC-M changes are interpreted as intended by the CP. Reporting practices should be examined critically to improve communication, transparency, and ultimately medical decisions.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-25859857",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Could the extent of lymphadenectomy be modified by neoadjuvant chemotherapy in cervical cancer?",
+    "answerable": false,
+    "reference_answer": "The frequency and topographic distribution of LNM are not modified by NACT, and clinical non-responders showed more involved LNs. A systemic and extensive lymphadenectomy should be performed in patients treated with NACT plus surgery regardless of the response to NACT.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-25982163",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Appendectomy timing: Will delayed surgery increase the complications?",
+    "answerable": false,
+    "reference_answer": "In our study, it was observed that although longer ETA was associated with longer hospitalization, ETA was not correlated with postoperative complications. Our results inclined toward the position that appendectomy can be performed as a semielective surgery.",
+    "reference_decision": "no",
+    "split": "dev"
+  },
+  {
+    "id": "pubmedqa-heldout-26449554",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does either obesity or OSA severity influence the response of autotitrating CPAP machines in very obese subjects?",
+    "answerable": false,
+    "reference_answer": "In this population, neither BMI nor neck circumference nor waist circumference is predictive of autoCPAP pressure. Therefore, the previously derived algorithm does not adequately predict the fixed CPAP pressure for subsequent clinical use in these obese individuals. In addition, some subjects without OSA generated high autoCPAP pressures, and thus, the correlation between OSA severity and autoCPAP pressure was only moderate.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-26859535",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Screening History Among Women with Invasive Cervical Cancer in an Academic Medical Center: Will We Miss Cancers Following Updated Guidelines?",
+    "answerable": false,
+    "reference_answer": "In this small retrospective study, updated Pap test screening guidelines would not have missed invasive cancer on average among screened women age 30 and older. However, young patients aged 21-29 years may be at increased risk of developing IAC of the cervix between the recommended screening intervals.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-26864326",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Predicting admission at triage: are nurses better than a simple objective score?",
+    "answerable": false,
+    "reference_answer": "GAPS, a simple clinical score, is a better predictor of admission than triage nurses, unless the nurse is sure about the outcome, in which case their clinical judgement should be respected.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-27554179",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Is routine dissection of the station 9 lymph nodes really necessary for primary lung cancer?",
+    "answerable": false,
+    "reference_answer": "The metastasis rate of station 9 lymph nodes was significantly lower than other mediastinal stations in lung cancer patients. The metastasis status of station 9 had no significant influence on tumor staging or prognosis. Routine dissection of station 9 lymph nodes may not be necessary, especially in patients with a low T stage, upper or middle lobe tumors, or without intrapulmonary lymph node metastasis.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-7547656",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Does continuous intravenous infusion of low-concentration epinephrine impair uterine blood flow in pregnant ewes?",
+    "answerable": false,
+    "reference_answer": "In gravid ewes, intravenous infusion of<or = 1.67 micrograms/min epinephrine altered neither maternal hemodynamics nor uterine blood flow. To the extent that sheep data can be extrapolated to humans, these results suggest that continuous intravenous infusion of epinephrine in local anesthetic solutions is safe if the epidural catheter should enter a blood vessel during the infusion.",
+    "reference_decision": "no",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-8916748",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Do socioeconomic differences in mortality persist after retirement?",
+    "answerable": false,
+    "reference_answer": "Socioeconomic differences in mortality persist beyond retirement age and in magnitude increase with age. Social differentials in mortality based on an occupational status measure seem to decrease to a greater degree after retirement than those based on a non-work measure. This suggests that alongside other socioeconomic factors work itself may play an important part in generating social inequalities in health in men of working age.",
+    "reference_decision": "yes",
+    "split": "test"
+  },
+  {
+    "id": "pubmedqa-heldout-9569972",
+    "dataset": "pubmedqa-pqal-heldout",
+    "query": "Proliferative index obtained by DNA image cytometry. Does it add prognostic information in Auer IV breast cancer?",
+    "answerable": false,
+    "reference_answer": "According to ICM-DNA values corresponding to the S + G2/M region, patients with breast cancers classified as Auer IV can be divided into subgroups with different tumor characteristics and prognoses.",
+    "reference_decision": "yes",
+    "split": "test"
+  }
+]

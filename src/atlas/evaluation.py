@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import mean
 
 from .generation import normalize_quote
+from .stats import summarize
 from .grades import (
     LABELS, chunk_id, validate_labels, graded_diagnostics,
     reviewed_hit_at_k, grade_results
@@ -26,6 +27,54 @@ def reciprocal_rank(results, expected_text: str) -> float:
     return 0.0
 
 
+def _source_document(source: str) -> str:
+    # PDF pages carry "#page=N"; document-level relevance ignores the page.
+    return source.split("#", 1)[0]
+
+
+def source_hit_at_k(results, expected_sources, k: int = 3) -> int:
+    """Document-level relevance: any of the top k chunks comes from a gold document."""
+    if k <= 0 or not expected_sources:
+        raise ValueError("Provide positive k and at least one expected source.")
+    gold = {_source_document(source) for source in expected_sources}
+    return int(any(_source_document(piece.source) in gold for piece, _ in results[:k]))
+
+
+def source_reciprocal_rank(results, expected_sources) -> float:
+    for rank in range(1, len(results) + 1):
+        if source_hit_at_k(results[rank - 1:rank], expected_sources, 1):
+            return 1.0 / rank
+    return 0.0
+
+
+def calibrate_rerank_threshold(rows):
+    """Pick the min_rerank_score that best separates answerable from unanswerable cases.
+
+    Uses each case's best reranked score. Returns the threshold maximising
+    balanced accuracy (mean of: answerable cases kept, unanswerable cases
+    gated), or None without both kinds of case.
+    """
+    scored = [(row["top_rerank_score"], row["answerable"]) for row in rows
+              if row.get("top_rerank_score") is not None]
+    positives = [score for score, answerable in scored if answerable]
+    negatives = [score for score, answerable in scored if not answerable]
+    if not positives or not negatives:
+        return None
+    best, best_score = None, -1.0
+    # Ascending, strict ">" : ties go to the lower threshold (fewer false abstentions).
+    for threshold in sorted({score for score, _ in scored}):
+        kept = sum(score >= threshold for score in positives) / len(positives)
+        gated = sum(score < threshold for score in negatives) / len(negatives)
+        balanced = (kept + gated) / 2
+        if balanced > best_score + 1e-12:
+            best_score = balanced
+            best = {"threshold": round(threshold, 4), "balanced_accuracy": round(balanced, 4),
+                    "answerable_kept": round(kept, 4), "unanswerable_gated": round(gated, 4)}
+    best["note"] = ("Chosen on this evaluation set. Confirm on held-out cases before "
+                    "setting ATLAS_MIN_RERANK_SCORE.")
+    return best
+
+
 def validate_cases(cases):
     if not isinstance(cases, list) or not cases:
         raise ValueError("Evaluation cases must be a nonempty JSON list.")
@@ -38,9 +87,14 @@ def validate_cases(cases):
             validate_labels(case["labels"])
             if case.get("label_scope", "judged_pool") not in {"judged_pool", "complete_corpus"}:
                 raise ValueError("label_scope must be judged_pool or complete_corpus.")
+        elif "expected_sources" in case:
+            sources = case["expected_sources"]
+            if not isinstance(sources, list) or not sources or any(
+                    not isinstance(item, str) or not item.strip() for item in sources):
+                raise ValueError("expected_sources must be a nonempty list of source names.")
         elif case.get("answerable", True):
             if not isinstance(case.get("expected"), str) or not case["expected"].strip():
-                raise ValueError("Answerable cases require expected evidence text or reviewed labels.")
+                raise ValueError("Answerable cases require expected evidence text, expected_sources, or reviewed labels.")
         if not isinstance(case.get("answer_contains", []), list) or any(
                 not isinstance(term, str) or not term.strip()
                 for term in case.get("answer_contains", [])):
@@ -74,8 +128,14 @@ def evaluate(atlas, cases, *, generate=False):
             raise ValueError("Complete-corpus labels do not cover the current chunks. Rebuild/review labels after changing chunking.")
         result = atlas.search(case["query"])
         labels = case.get("labels", {})
+        method = ("reviewed_grades" if "labels" in case else
+                  "expected_source" if "expected_sources" in case else "expected_text")
         row = {"query": case["query"], "answerable": case.get("answerable", True),
-               "label_method": "reviewed_grades" if "labels" in case else "expected_text"}
+               "label_method": method,
+               "top_rerank_score": max((p.score for p in result.passages), default=None)}
+        for key in ("id", "dataset", "reference_answer", "reference_decision"):
+            if key in case:
+                row[key] = case[key]
         for name, results in (("dense", result.dense), ("reranked", result.reranked)):
             diagnostics = graded_diagnostics(
                 results, labels, label_scope=case.get("label_scope", "judged_pool")
@@ -86,6 +146,13 @@ def evaluate(atlas, cases, *, generate=False):
                     metrics = {
                         "hit_at_1": diagnostics["hit_at_1"], "hit_at_3": diagnostics["hit_at_3"],
                         "reciprocal_rank": reviewed_reciprocal_rank(results, labels)
+                    }
+                elif method == "expected_source":
+                    sources = case["expected_sources"]
+                    metrics = {
+                        "hit_at_1": source_hit_at_k(results, sources, 1),
+                        "hit_at_3": source_hit_at_k(results, sources, 3),
+                        "reciprocal_rank": source_reciprocal_rank(results, sources)
                     }
                 else:
                     metrics = {
@@ -98,6 +165,8 @@ def evaluate(atlas, cases, *, generate=False):
             context = [(p.chunk, p.score) for p in result.passages]
             row["context_hit"] = (
                 reviewed_hit_at_k(context, labels, max(1, len(context))) if "labels" in case
+                else source_hit_at_k(context, case["expected_sources"], max(1, len(context)))
+                if method == "expected_source"
                 else hit_at_k(context, case["expected"], max(1, len(context)))
             )
         if generate:
@@ -111,8 +180,13 @@ def evaluate(atlas, cases, *, generate=False):
                 )) if terms and row["answerable"] else None
             )
             row["correct_abstention"] = (
-                int(generation.status == "insufficient_evidence") if not row["answerable"] else None
+                int(generation.abstained) if not row["answerable"] else None
             )
+            row["false_abstention"] = int(generation.abstained) if row["answerable"] else None
+            produced = len(generation.claims) + len(generation.withheld)
+            row["claims_shown"] = len(generation.claims)
+            row["claims_withheld"] = len(generation.withheld)
+            row["claim_support_rate"] = (len(generation.claims) / produced) if produced else None
         row["result"] = result.to_dict()
         rows.append(row)
     positives = [row for row in rows if row["answerable"]]
@@ -126,7 +200,8 @@ def evaluate(atlas, cases, *, generate=False):
         "retrieval_label": "Reviewed Perfect-grade hits when labels exist; otherwise expected-text containment.",
         "label_method_counts": {method: sum(row["label_method"] == method for row in rows)
                                for method in ("reviewed_grades", "expected_text")},
-        "generation_label": "Smoke diagnostics; not factual accuracy or semantic entailment.",
+        "generation_label": ("Abstention and claim-support diagnostics. Faithfulness and answer "
+                             "relevancy come from the separate RAGAS step (--ragas)."),
         "index_ms": atlas.index_ms
     }
     for name in ("dense", "reranked"):
@@ -154,18 +229,35 @@ def evaluate(atlas, cases, *, generate=False):
             for label in [*LABELS.values(), "Unjudged", "No results"]
         }
     summary["context_hit_rate"] = average([row["context_hit"] for row in positives])
+    intervals = {}
+    for name in ("dense", "reranked"):
+        for metric in ("hit_at_1", "hit_at_3", "reciprocal_rank"):
+            intervals[f"{name}.{metric}"] = summarize(row[name][metric] for row in positives)
+        intervals[f"{name}.ndcg_at_3"] = summarize(
+            row[name]["matches"]["ndcg_at_3"] for row in positives
+            if row["label_method"] == "reviewed_grades")
+    intervals["context_hit_rate"] = summarize(row["context_hit"] for row in positives)
     if generate:
-        for metric in ("answer_term_match", "correct_abstention"):
+        for metric in ("answer_term_match", "correct_abstention", "false_abstention", "claim_support_rate"):
             values = [row[metric] for row in rows if row[metric] is not None]
             summary[metric] = {"value": mean(values) if values else None, "cases": len(values)}
+            intervals[metric] = summarize(values)
+        summary["claims"] = {key: sum(row[key] for row in rows)
+                             for key in ("claims_shown", "claims_withheld")}
         summary["generation_status_counts"] = {
             status: sum(row["generation_status"] == status for row in rows)
-            for status in ("answered", "insufficient_evidence", "refused", "invalid_evidence")
+            for status in ("answered", "insufficient_evidence", "refused", "invalid_evidence", "unsupported")
         }
         summary["tokens"] = {
             token: sum(row["result"]["generation"]["usage"][token] for row in rows)
             for token in ("input_tokens", "output_tokens")
         }
+    summary["confidence_intervals"] = {key: value for key, value in intervals.items() if value}
+    summary["confidence_note"] = ("95% intervals: Wilson for 0/1 metrics, seeded percentile "
+                                  "bootstrap (2,000 resamples) otherwise.")
+    summary["rerank_threshold_calibration"] = calibrate_rerank_threshold(rows)
+    summary["label_method_counts"]["expected_source"] = sum(
+        row["label_method"] == "expected_source" for row in rows)
     summary["mean_timings_ms"] = {
         stage: mean(row["result"]["timings_ms"][stage] for row in rows)
         for stage in rows[0]["result"]["timings_ms"]

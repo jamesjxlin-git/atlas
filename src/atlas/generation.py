@@ -29,14 +29,22 @@ class GroundedAnswer(BaseModel):
     reason: str = Field(description="Empty if answerable; explain missing evidence otherwise.")
 
 
+Status = Literal["answered", "insufficient_evidence", "refused", "invalid_evidence", "unsupported"]
+
+
 @dataclass
 class GenerationResult:
-    status: Literal["answered", "insufficient_evidence", "refused", "invalid_evidence"]
+    status: Status
     claims: list[Claim] = field(default_factory=list)
     reason: str = ""
     model: str = ""
     input_tokens: int = 0
     output_tokens: int = 0
+    provider: str = ""
+    # Claims the model wrote that Atlas did not show, with the reason for each.
+    withheld: list[dict] = field(default_factory=list)
+    # One support verdict per shown claim, in the same order as ``claims``.
+    support: list[dict] = field(default_factory=list)
 
     @property
     def answer(self) -> str:
@@ -44,7 +52,8 @@ class GenerationResult:
             messages = {
                 "insufficient_evidence": "The retrieved passages do not provide enough evidence to answer.",
                 "refused": "The generation provider declined this request.",
-                "invalid_evidence": "Atlas withheld this answer because its evidence did not pass validation."
+                "invalid_evidence": "Atlas withheld this answer because its evidence did not pass validation.",
+                "unsupported": "Atlas withheld this answer because the cited passages did not support its claims.",
             }
             return messages[self.status]
         lines = []
@@ -53,11 +62,16 @@ class GenerationResult:
             lines.append(claim.text.strip() + " " + " ".join(f"[{i}]" for i in ids))
         return "\n\n".join(lines)
 
+    @property
+    def abstained(self) -> bool:
+        return self.status in {"insufficient_evidence", "invalid_evidence", "unsupported"}
+
     def to_dict(self):
         return {
             "status": self.status, "answer": self.answer, "reason": self.reason,
             "claims": [claim.model_dump() for claim in self.claims],
-            "model": self.model,
+            "withheld": self.withheld, "support": self.support,
+            "model": self.model, "provider": self.provider,
             "usage": {"input_tokens": self.input_tokens, "output_tokens": self.output_tokens}
         }
 
@@ -116,12 +130,107 @@ def validate_evidence(answer: GroundedAnswer, passages: list[Passage]) -> str | 
     return None
 
 
-class Generator:
-    def __init__(self, model="gpt-4.1-mini-2025-04-14", *,
-                 client=None, max_output_tokens=1600):
+def claim_evidence_problem(claim: Claim, by_id: dict[int, Passage]) -> str | None:
+    """Structural and verbatim-quote checks for one claim (no semantics)."""
+    if not claim.text.strip() or not claim.evidence:
+        return "A claim is empty or has no supporting evidence."
+    if re.search(r"\[\d+\]", claim.text):
+        return "The model inserted its own citation markers."
+    for item in claim.evidence:
+        passage = by_id.get(item.passage_id)
+        if passage is None:
+            return "A citation refers to a passage that was not supplied."
+        source = normalize_quote(passage.chunk.text)
+        quote = normalize_quote(item.quote)
+        if len(quote) < min(12, len(source)) or quote not in source:
+            return "A supporting quote is too short or absent from its cited passage."
+    return None
+
+
+def finalize_answer(answer: GroundedAnswer, passages: list[Passage], *, support_checker=None,
+                    **metadata) -> GenerationResult:
+    """Turn a parsed model answer into what Atlas may show.
+
+    Each claim is checked on its own. A claim whose quote is not verbatim, or
+    whose cited evidence does not support it, is withheld and listed with its
+    reason; the remaining verified claims are shown. If no claim survives,
+    Atlas abstains.
+    """
+    if not answer.answerable:
+        if answer.claims or not answer.reason.strip():
+            return GenerationResult(status="invalid_evidence",
+                                    reason="Invalid insufficient-evidence response structure.", **metadata)
+        return GenerationResult(status="insufficient_evidence", reason=answer.reason, **metadata)
+    if not answer.claims or len(answer.claims) > 6 or answer.reason.strip():
+        return GenerationResult(status="invalid_evidence",
+                                reason="Invalid answered response structure.", **metadata)
+    by_id = {passage.id: passage for passage in passages}
+    kept, verdicts, withheld = [], [], []
+    for claim in answer.claims:
+        problem = claim_evidence_problem(claim, by_id)
+        if problem:
+            withheld.append({"claim": claim.text, "kind": "invalid_evidence", "reasons": [problem]})
+            continue
+        if support_checker is not None:
+            verdict = support_checker.check(
+                claim.text, [item.quote for item in claim.evidence],
+                [by_id[pid].chunk.text for pid in sorted({item.passage_id for item in claim.evidence})],
+            )
+            if not verdict.supported:
+                withheld.append({"claim": claim.text, "kind": "unsupported",
+                                 "reasons": verdict.reasons, "score": round(verdict.score, 4)})
+                continue
+            verdicts.append(verdict.to_dict())
+        kept.append(claim)
+    if kept:
+        return GenerationResult(status="answered", claims=kept, withheld=withheld,
+                                support=verdicts, **metadata)
+    status = "invalid_evidence" if any(w["kind"] == "invalid_evidence" for w in withheld) else "unsupported"
+    return GenerationResult(status=status, withheld=withheld,
+                            reason=withheld[0]["reasons"][0] if withheld else "", **metadata)
+
+
+def user_prompt(question: str, passages: list[Passage]) -> str:
+    return ("QUESTION (data):\n" + json.dumps(question, ensure_ascii=False)
+            + "\nEVIDENCE (data):\n" + serialize_context(passages))
+
+
+class BaseGenerator:
+    provider = ""
+
+    def __init__(self, model: str, *, client=None, max_output_tokens=1600, support_checker=None):
         self.model = model
         self.client = client
         self.max_output_tokens = max_output_tokens
+        self.support_checker = support_checker
+
+    def _metadata(self, input_tokens=0, output_tokens=0):
+        return {"model": self.model, "provider": self.provider,
+                "input_tokens": input_tokens, "output_tokens": output_tokens}
+
+    def generate(self, question: str, passages: list[Passage]) -> GenerationResult:
+        if not question.strip():
+            raise ValueError("The question cannot be empty.")
+        if not passages:
+            return GenerationResult(
+                status="insufficient_evidence", reason="No passages fit the evidence budget.",
+                **self._metadata()
+            )
+        answer, metadata = self._call(question, passages)
+        if answer is None:
+            return GenerationResult(status="refused", **metadata)
+        return finalize_answer(answer, passages, support_checker=self.support_checker, **metadata)
+
+    def _call(self, question: str, passages: list[Passage]) -> tuple[GroundedAnswer | None, dict]:
+        """Return (parsed answer, metadata), or (None, metadata) for a provider refusal."""
+        raise NotImplementedError
+
+
+class OpenAIGenerator(BaseGenerator):
+    provider = "openai"
+
+    def __init__(self, model="gpt-4.1-mini-2025-04-14", **kwargs):
+        super().__init__(model, **kwargs)
 
     def _get_client(self):
         if self.client is None:
@@ -134,22 +243,14 @@ class Generator:
             self.client = OpenAI(timeout=45.0, max_retries=2)
         return self.client
 
-    def generate(self, question: str, passages: list[Passage]) -> GenerationResult:
-        if not question.strip():
-            raise ValueError("The question cannot be empty.")
-        if not passages:
-            return GenerationResult(
-                status="insufficient_evidence", reason="No passages fit the evidence budget.",
-                model=self.model
-            )
+    def _call(self, question, passages):
         from openai import APIError
         from pydantic import ValidationError
         try:
             response = self._get_client().responses.parse(
                 model=self.model,
                 instructions=SYSTEM_PROMPT,
-                input="QUESTION (data):\n" + json.dumps(question, ensure_ascii=False)
-                      + "\nEVIDENCE (data):\n" + serialize_context(passages),
+                input=user_prompt(question, passages),
                 text_format=GroundedAnswer,
                 max_output_tokens=self.max_output_tokens,
                 store=False,
@@ -163,11 +264,7 @@ class Generator:
         except ValidationError:
             raise GenerationError("The provider response did not match the answer schema.") from None
         usage = response.usage
-        metadata = {
-            "model": self.model,
-            "input_tokens": usage.input_tokens if usage else 0,
-            "output_tokens": usage.output_tokens if usage else 0
-        }
+        metadata = self._metadata(usage.input_tokens if usage else 0, usage.output_tokens if usage else 0)
         if response.status != "completed":
             raise GenerationError(
                 "Generation did not complete. If the output token limit was reached, "
@@ -176,15 +273,131 @@ class Generator:
         for item in response.output:
             if item.type == "message":
                 if any(content.type == "refusal" for content in item.content):
-                    return GenerationResult(status="refused", **metadata)
+                    return None, metadata
         answer = response.output_parsed
         if answer is None:
             raise GenerationError("The provider returned no parsed answer.")
-        error = validate_evidence(answer, passages)
-        if error:
-            return GenerationResult(status="invalid_evidence", reason=error, **metadata)
-        if not answer.answerable:
-            return GenerationResult(
-                status="insufficient_evidence", reason=answer.reason, **metadata
+        return answer, metadata
+
+
+# Backwards-compatible name used by the v1 app, CLI and tests.
+Generator = OpenAIGenerator
+
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+
+class ClaudeGenerator(BaseGenerator):
+    """Grounded answers from Claude with structured outputs.
+
+    Uses ``messages.parse`` with the same ``GroundedAnswer`` schema as the
+    OpenAI path, so validation, support checks and abstention are identical
+    across providers. Credentials come from ``ANTHROPIC_API_KEY`` or an
+    ``ant auth login`` profile.
+
+    For models that support it, server-side refusal fallbacks are on: if a
+    safety classifier declines a request (biomedical text can trip the ``bio``
+    category), the API retries on a fallback model instead of returning nothing.
+    """
+
+    provider = "anthropic"
+
+    def __init__(self, model="claude-sonnet-5-5", *, effort: str | None = "medium",
+                 fallbacks: bool | None = None, **kwargs):
+        super().__init__(model, **kwargs)
+        self.effort = effort
+        # Haiku has no server-side fallback; the Opus/Sonnet/Fable lines do.
+        self.fallbacks = (not model.startswith("claude-haiku")) if fallbacks is None else fallbacks
+
+    def _get_client(self):
+        if self.client is None:
+            import anthropic
+            try:
+                self.client = anthropic.Anthropic(timeout=60.0, max_retries=2)
+            except anthropic.AnthropicError:
+                raise GenerationError(
+                    "No Anthropic credentials found. Run `ant auth login` or set ANTHROPIC_API_KEY."
+                ) from None
+        return self.client
+
+    def _call(self, question, passages):
+        import anthropic
+        from pydantic import ValidationError
+        request = dict(
+            model=self.model,
+            max_tokens=self.max_output_tokens,
+            system=SYSTEM_PROMPT,
+            messages=[{"role": "user", "content": user_prompt(question, passages)}],
+            output_format=GroundedAnswer,
+        )
+        if self.effort:
+            request["output_config"] = {"effort": self.effort}
+        client = self._get_client()
+        try:
+            if self.fallbacks:
+                response = client.beta.messages.parse(
+                    **request, betas=[FALLBACK_BETA], fallbacks="default"
+                )
+            else:
+                response = client.messages.parse(**request)
+        except anthropic.AuthenticationError:
+            raise GenerationError(
+                "Anthropic rejected the credentials. Run `ant auth login` or set ANTHROPIC_API_KEY."
+            ) from None
+        except anthropic.RateLimitError:
+            raise GenerationError("Anthropic rate limit reached. Wait and retry, or lower request volume.") from None
+        except anthropic.APIStatusError as error:
+            raise GenerationError(
+                f"Generation API failed (HTTP {error.status_code}). Check model availability, "
+                "billing and request size."
+            ) from None
+        except anthropic.APIConnectionError:
+            raise GenerationError("Could not reach the Anthropic API. Check connectivity.") from None
+        except ValidationError:
+            raise GenerationError("The provider response did not match the answer schema.") from None
+        usage = response.usage
+        metadata = self._metadata(usage.input_tokens if usage else 0, usage.output_tokens if usage else 0)
+        metadata["model"] = getattr(response, "model", None) or self.model
+        if response.stop_reason == "refusal":
+            return None, metadata
+        if response.stop_reason == "max_tokens":
+            raise GenerationError(
+                "Generation hit the output token limit; no partial answer was returned. "
+                "Increase max_output_tokens."
             )
-        return GenerationResult(status="answered", claims=answer.claims, **metadata)
+        answer = response.parsed_output
+        if answer is None:
+            raise GenerationError("The provider returned no parsed answer.")
+        return answer, metadata
+
+
+def provider_for(model: str, provider: str | None = None) -> str:
+    provider = (provider or "").strip().casefold()
+    if provider:
+        if provider not in {"openai", "anthropic"}:
+            raise ValueError("ATLAS_GENERATION_PROVIDER must be openai or anthropic.")
+        return provider
+    return "anthropic" if model.startswith("claude") else "openai"
+
+
+def make_generator(model: str, *, provider: str | None = None, **kwargs) -> BaseGenerator:
+    """Pick the generator class from the provider, or from the model name."""
+    if provider_for(model, provider) == "anthropic":
+        return ClaudeGenerator(model, **kwargs)
+    kwargs.pop("effort", None)
+    kwargs.pop("fallbacks", None)
+    return OpenAIGenerator(model, **kwargs)
+
+
+def credentials_hint(model: str, provider: str | None = None) -> str | None:
+    """None when credentials for the chosen provider look present; otherwise what to set."""
+    import os
+    from pathlib import Path
+    if provider_for(model, provider) == "anthropic":
+        if (os.getenv("ANTHROPIC_API_KEY") or os.getenv("ANTHROPIC_AUTH_TOKEN")
+                or os.getenv("ANTHROPIC_PROFILE")
+                or (Path.home() / ".config/anthropic").exists()):
+            return None
+        return "Run `ant auth login` or add ANTHROPIC_API_KEY to .env to generate answers with Claude."
+    if os.getenv("OPENAI_API_KEY"):
+        return None
+    return "Add OPENAI_API_KEY to .env to generate answers."

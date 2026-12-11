@@ -8,8 +8,8 @@ import sys
 
 from dotenv import load_dotenv
 
-from .config import AtlasConfig
-from .generation import GenerationError
+from .config import AtlasConfig, config_from_env
+from .generation import GenerationError, credentials_hint
 from .metadata import MetadataClient, MetadataError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,15 +34,27 @@ def main():
     evaluation.add_argument("--documents", type=Path)
     evaluation.add_argument("--cases", type=Path)
     evaluation.add_argument("--generate", action="store_true")
+    evaluation.add_argument("--ragas", action="store_true",
+                            help="Score faithfulness and answer relevancy with RAGAS (implies --generate; paid judge calls)")
+    evaluation.add_argument("--judge-model", default=None,
+                            help="RAGAS judge model (default ATLAS_JUDGE_MODEL, else a model from the other provider)")
+    evaluation.add_argument("--limit", type=int, help="Evaluate only the first N cases (smoke runs)")
+    evaluation.add_argument("--split", choices=["dev", "test"],
+                            help="Only cases with this split label (tune on dev, report test)")
     for command in [discover, ask, overview, evaluation]:
         command.add_argument("--output", type=Path, help="Export JSON with provenance and evidence")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env", override=False)
+    if args.command == "evaluate" and args.ragas:
+        args.generate = True
     requires_key = args.command == "overview" or (args.command == "ask" and not args.retrieve_only) or (
         args.command == "evaluate" and args.generate
     )
-    if requires_key and not os.getenv("OPENAI_API_KEY"):
-        parser.error("Add OPENAI_API_KEY to .env to generate answers; discovery/retrieval require no OpenAI key.")
+    if requires_key:
+        env_config = config_from_env()
+        hint = credentials_hint(env_config.generation_model, env_config.generation_provider or None)
+        if hint:
+            parser.error(hint + " Discovery and retrieval need no key.")
     if args.command == "evaluate" and bool(args.documents) != bool(args.cases):
         parser.error("Supply both --documents and --cases, or neither for the graded synthetic demo.")
     from .reranking import Reranker
@@ -62,7 +74,7 @@ def main():
     else:
         from .pipeline import Atlas
         from .evaluation import evaluate, load_cases
-        config = AtlasConfig(generation_model=os.getenv("ATLAS_GENERATION_MODEL") or AtlasConfig.generation_model)
+        config = config_from_env()
         # Local reading indexes are session-scoped; only model weights and public metadata are cached.
         atlas = Atlas(config)
         atlas.index_path(args.documents or ROOT / "data/graded_demo")
@@ -78,7 +90,22 @@ def main():
                 print(section["heading"] + "\n" + section["result"]["generation"]["answer"] + "\n")
         else:
             cases = load_cases(args.cases or ROOT / "data/evaluation/graded_cases.json")
+            if args.split:
+                cases = [case for case in cases if case.get("split") == args.split]
+                if not cases:
+                    parser.error(f"No cases have split={args.split}.")
+            if args.limit:
+                cases = cases[:args.limit]
             payload = evaluate(atlas, cases, generate=args.generate)
+            if args.ragas:
+                from .faithfulness import score_report
+                from .generation import provider_for
+                # Default to a judge from the other provider to limit self-preference.
+                default_judge = ("gpt-5-mini" if provider_for(config.generation_model,
+                                 config.generation_provider or None) == "anthropic"
+                                 else "claude-sonnet-5-5")
+                score_report(payload, judge_model=args.judge_model or os.getenv("ATLAS_JUDGE_MODEL")
+                             or default_judge)
             print(json.dumps(payload["summary"], indent=2))
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

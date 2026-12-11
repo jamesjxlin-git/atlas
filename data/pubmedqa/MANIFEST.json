@@ -1,0 +1,28 @@
+{
+  "source": "https://raw.githubusercontent.com/pubmedqa/pubmedqa/master/data/ori_pqal.json",
+  "source_sha256": "8b3276be8942ebbd77f3ddcda12c1749bf0e490045a736fd8438ee40cf37a41d",
+  "license": "MIT (PubMedQA, Jin et al., EMNLP 2019)",
+  "seed": 2027,
+  "corpus_documents": 950,
+  "answerable_cases": 150,
+  "unanswerable_cases": 50,
+  "answerable_decisions": {
+    "maybe": 17,
+    "no": 50,
+    "yes": 83
+  },
+  "held_out_skipped_for_overlap": 0,
+  "splits": {
+    "dev": 50,
+    "test": 150
+  },
+  "max_question_words": 35,
+  "overlap_limit": 0.8,
+  "caveats": [
+    "Relevance is document-level: a hit means a top-k passage came from the gold abstract.",
+    "Contexts exclude each abstract's conclusion, as in PubMedQA, so answers need the results text.",
+    "Held-out labels are automatic. Another abstract could still partly answer a held-out question; review a sample by hand before quoting abstention scores.",
+    "PubMedQA questions are derived from paper titles, which are not in the corpus.",
+    "Tune on split=dev only; quote split=test scores so tuning does not inflate them."
+  ]
+}
