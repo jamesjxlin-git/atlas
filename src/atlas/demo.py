@@ -6,8 +6,8 @@ import os
 from pathlib import Path
 import sys
 
-from .config import AtlasConfig
-from .generation import GenerationError
+from .config import AtlasConfig, config_from_env
+from .generation import GenerationError, credentials_hint
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -83,13 +83,14 @@ def main():
         return 0
 
     generates = args.generate_eval or (args.question and not args.retrieve_only)
-    if generates and not os.getenv("OPENAI_API_KEY"):
-        parser.error("Add OPENAI_API_KEY to .env. Retrieval evaluation requires no key.")
+    model = args.model or os.getenv("ATLAS_GENERATION_MODEL") or AtlasConfig.generation_model
+    hint = credentials_hint(model, os.getenv("ATLAS_GENERATION_PROVIDER") or None)
+    if generates and hint:
+        parser.error(hint + " Retrieval evaluation requires no key.")
     from .pipeline import Atlas
     from .evaluation import evaluate, load_cases
-    config = AtlasConfig(
-        generation_model=args.model or os.getenv("ATLAS_GENERATION_MODEL")
-                         or AtlasConfig.generation_model,
+    config = config_from_env(
+        generation_model=model,
         candidate_k=args.candidate_k, context_k=args.context_k,
         max_output_tokens=args.max_output_tokens
     )

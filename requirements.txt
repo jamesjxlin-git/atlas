@@ -3,6 +3,7 @@ sentence-transformers>=5,<6
 transformers>=4.41,<6
 torch>=2.2,<3
 openai>=2,<3
+anthropic>=2.20,<3
 pydantic>=2.8,<3
 tiktoken>=0.9,<1
 python-dotenv>=1,<2

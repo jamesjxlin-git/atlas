@@ -12,7 +12,9 @@ import streamlit as st
 from src.atlas.config import AtlasConfig
 from src.atlas.discovery import PaperDiscovery
 from src.atlas.evaluation import evaluate, load_cases
-from src.atlas.generation import GenerationError, Generator
+from src.atlas.config import config_from_env
+from src.atlas.generation import GenerationError, credentials_hint, make_generator
+from src.atlas.support import build_support_checker
 from src.atlas.grades import RUBRIC, chunk_id, graded_diagnostics
 from src.atlas.ingestion import parse_upload, load_documents
 from src.atlas.metadata import MetadataClient, MetadataError
@@ -40,12 +42,14 @@ def ranking_model():
 
 
 def new_reader(documents):
-    config = AtlasConfig(generation_model=os.getenv("ATLAS_GENERATION_MODEL")
-                         or AtlasConfig.generation_model)
+    config = config_from_env()
     reader = Atlas(
         config, retriever=Retriever(model=embedding_model()),
         reranker=Reranker(model=ranking_model()),
-        generator=Generator(config.generation_model, max_output_tokens=config.max_output_tokens)
+        generator=make_generator(
+            config.generation_model, provider=config.generation_provider or None,
+            max_output_tokens=config.max_output_tokens, effort=config.generation_effort or None,
+            support_checker=build_support_checker(config.support_check))
     )
     # Indexes and uploaded text are session-owned, never globally cached.
     reader.index_documents(documents)
@@ -63,6 +67,9 @@ def show_result(result, *, key):
         st.text(generation["answer"])
         if generation["status"] != "answered":
             st.info(generation.get("reason") or generation["status"].replace("_", " "))
+        elif generation.get("withheld"):
+            st.caption(f'{len(generation["withheld"])} claim(s) withheld because the cited '
+                       "passages did not support them. See the evidence panel.")
     else:
         st.info("Evidence preview only. Generate an answer when you want synthesis.")
     with st.expander("Inspect source passages and supporting quotes"):
@@ -71,6 +78,9 @@ def show_result(result, *, key):
                 st.text(claim["text"])
                 for evidence in claim["evidence"]:
                     st.text(f'[{evidence["passage_id"]}] "{evidence["quote"]}"')
+            for item in generation.get("withheld", []):
+                st.text("Withheld: " + item["claim"])
+                st.caption("; ".join(item["reasons"]))
         for passage in result["context"]:
             st.caption(f'[{passage["id"]}] {passage["source"]} · characters {passage["start"]}:{passage["end"]}')
             st.text(passage["text"])
@@ -229,11 +239,13 @@ def read_page():
     if selected and confirmed:
         st.caption("Recommendation association: user-confirmed; document hash retained in the export.")
     tabs = st.tabs(["Overview", "Ask questions", "Review retrieval"])
-    enabled = bool(os.getenv("OPENAI_API_KEY"))
+    config = config_from_env()
+    key_hint = credentials_hint(config.generation_model, config.generation_provider or None)
+    enabled = key_hint is None
     with tabs[0]:
         st.write("Get a cited overview of the question, approach, findings, and limitations.")
         if not enabled:
-            st.info("Add OPENAI_API_KEY to .env and restart the app to enable generation.")
+            st.info(key_hint + " Restart the app afterwards.")
         if st.button("Generate paper overview", disabled=not enabled):
             try:
                 with st.spinner("Building four evidence-backed sections…"):
@@ -261,7 +273,7 @@ def read_page():
             ask = st.form_submit_button("Ask Atlas")
         if ask:
             if action == "Generate cited answer" and not enabled:
-                st.error("Add OPENAI_API_KEY to .env to generate an answer.")
+                st.error(key_hint)
             else:
                 try:
                     with st.spinner("Retrieving evidence…"):
