@@ -1241,6 +1241,29 @@ The first retrieval run may download the two MiniLM model weights.
 
 ---
 
+# 28a. Demo API, Docker, tracing (v2)
+
+The public demo is a FastAPI service over the fixed PubMedQA collection. Full write-up, with the reasoning and alternatives: [docs/V2_FEATURES_3_4.md](docs/V2_FEATURES_3_4.md).
+
+```bash
+# Run the API locally (needs requirements-api.txt)
+uvicorn src.atlas.api:app --port 8000          # http://localhost:8000, API docs at /docs
+
+# Or as the container that gets deployed
+docker build -t atlas-demo .
+docker run -p 8000:8000 -e ANTHROPIC_API_KEY=... -e ATLAS_GENERATION_MODEL=claude-sonnet-5-5 atlas-demo
+
+# Trace every stage in LangSmith (set LANGSMITH_TRACING=true and LANGSMITH_API_KEY in .env)
+python -m src.atlas.cli ask "Is perforation of the appendix a risk factor for tubal infertility?" --documents data/pubmedqa/corpus
+
+# Compare two saved evaluation runs, with 95% intervals
+python -m src.atlas.cli compare reports/haiku.json reports/sonnet.json
+```
+
+CI (`.github/workflows/ci.yml`) runs the tests and smoke-tests the image on every push. Deployment to Azure Container Apps: [docs/DEPLOY_AZURE.md](docs/DEPLOY_AZURE.md). Local Kubernetes trial: [docs/KUBERNETES.md](docs/KUBERNETES.md).
+
+---
+
 # 29. Environment variables
 
 ```text

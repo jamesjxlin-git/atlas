@@ -8,6 +8,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from .context import Passage, serialize_context
+from . import tracing
 
 
 class Evidence(BaseModel):
@@ -147,6 +148,20 @@ def claim_evidence_problem(claim: Claim, by_id: dict[int, Passage]) -> str | Non
     return None
 
 
+def _verify_inputs(inputs: dict) -> dict:
+    answer = inputs.get("answer")
+    return {"claims": [claim.text for claim in getattr(answer, "claims", [])],
+            "answerable": getattr(answer, "answerable", None),
+            "support_checker": type(inputs.get("support_checker")).__name__}
+
+
+def _verify_outputs(result: "GenerationResult") -> dict:
+    return {"status": result.status, "shown": [claim.text for claim in result.claims],
+            "withheld": result.withheld, "support": result.support}
+
+
+@tracing.traced("verify_claims", run_type="parser",
+                process_inputs=_verify_inputs, process_outputs=_verify_outputs)
 def finalize_answer(answer: GroundedAnswer, passages: list[Passage], *, support_checker=None,
                     **metadata) -> GenerationResult:
     """Turn a parsed model answer into what Atlas may show.
@@ -208,6 +223,10 @@ class BaseGenerator:
         return {"model": self.model, "provider": self.provider,
                 "input_tokens": input_tokens, "output_tokens": output_tokens}
 
+    @tracing.traced("generate_answer", process_inputs=tracing.drop_self,
+                    process_outputs=lambda result: {"status": result.status,
+                                                    "answer": result.answer,
+                                                    "reason": result.reason})
     def generate(self, question: str, passages: list[Passage]) -> GenerationResult:
         if not question.strip():
             raise ValueError("The question cannot be empty.")
@@ -216,14 +235,31 @@ class BaseGenerator:
                 status="insufficient_evidence", reason="No passages fit the evidence budget.",
                 **self._metadata()
             )
-        answer, metadata = self._call(question, passages)
+        answer, metadata = self._traced_call(question, passages)
         if answer is None:
             return GenerationResult(status="refused", **metadata)
         return finalize_answer(answer, passages, support_checker=self.support_checker, **metadata)
 
+    @tracing.traced("llm_call", run_type="llm", process_inputs=tracing.drop_self,
+                    process_outputs=lambda output: _llm_outputs(*output))
+    def _traced_call(self, question: str, passages: list[Passage]):
+        # ls_provider / ls_model_name let LangSmith price the call from its token counts.
+        tracing.add_metadata(ls_provider=self.provider, ls_model_name=self.model)
+        return self._call(question, passages)
+
     def _call(self, question: str, passages: list[Passage]) -> tuple[GroundedAnswer | None, dict]:
         """Return (parsed answer, metadata), or (None, metadata) for a provider refusal."""
         raise NotImplementedError
+
+
+def _llm_outputs(answer, metadata) -> dict:
+    """Shape an LLM run's output so LangSmith shows the answer, tokens and cost."""
+    usage = {"input_tokens": metadata.get("input_tokens", 0),
+             "output_tokens": metadata.get("output_tokens", 0)}
+    usage["total_tokens"] = usage["input_tokens"] + usage["output_tokens"]
+    return {"parsed": answer.model_dump() if answer is not None else None,
+            "refused": answer is None, "served_by": metadata.get("model"),
+            "usage_metadata": usage}
 
 
 class OpenAIGenerator(BaseGenerator):

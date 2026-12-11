@@ -1,0 +1,70 @@
+# Local Kubernetes trial for the Atlas demo (kind, minikube or Docker Desktop).
+# See docs/KUBERNETES.md. Production runs on Azure Container Apps instead.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: atlas
+  labels: {app: atlas}
+spec:
+  # One replica: rate limits and the answer cache are per process (see the doc
+  # for what changes at two or more).
+  replicas: 1
+  selector:
+    matchLabels: {app: atlas}
+  template:
+    metadata:
+      labels: {app: atlas}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: atlas
+          image: atlas-demo:local
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              name: http
+          envFrom:
+            - configMapRef: {name: atlas-config}
+            - secretRef: {name: atlas-secrets, optional: true}
+          resources:
+            requests: {cpu: 500m, memory: 1Gi}
+            limits: {cpu: "1", memory: 2Gi}
+          # Startup: allow up to 2.5 minutes to load models before liveness kicks in.
+          startupProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+            failureThreshold: 30
+          # Liveness: restart the pod if the process hangs.
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+          # Readiness: send traffic only once the index is loaded.
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: atlas
+spec:
+  selector: {app: atlas}
+  ports:
+    - port: 80
+      targetPort: http
+      name: http
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: atlas-config
+data:
+  ATLAS_GENERATION_MODEL: claude-sonnet-5-5
+  ATLAS_ASKS_PER_VISITOR: "20"
+  ATLAS_ASKS_PER_DAY: "200"
+  LANGSMITH_PROJECT: atlas-k8s
